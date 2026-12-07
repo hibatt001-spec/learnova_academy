@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
-import 'colors.dart';
+import '../core/theme/colors.dart';
 
 class VerifyEmailView extends StatefulWidget {
-  final VoidCallback onVerified;
-  const VerifyEmailView({Key? key, required this.onVerified}) : super(key: key);
+  final Future<void> Function() onVerified;
+  const VerifyEmailView({super.key, required this.onVerified});
 
   @override
   State<VerifyEmailView> createState() => _VerifyEmailViewState();
@@ -17,12 +17,13 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
   Timer? _poll;
   Timer? _cooldownTimer;
   int _cooldown = 0;
+  bool _checking = false;
   String? _info;
 
   @override
   void initState() {
     super.initState();
-    // Verifie toutes les 3 secondes si l'utilisateur a clique sur le lien.
+    // Vérifie toutes les 3 secondes si l'utilisateur a cliqué sur le lien.
     _poll = Timer.periodic(const Duration(seconds: 3), (_) => _check());
   }
 
@@ -34,33 +35,43 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
   }
 
   Future<void> _check() async {
+    if (_checking) return; // évite d'empiler des requêtes réseau
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
-    await user.reload();
-    if (FirebaseAuth.instance.currentUser?.emailVerified ?? false) {
-      _poll?.cancel();
-      widget.onVerified();
+    _checking = true;
+    try {
+      await user.reload();
+      if (FirebaseAuth.instance.currentUser?.emailVerified ?? false) {
+        _poll?.cancel();
+        await widget.onVerified();
+      }
+    } catch (_) {
+      // Réseau coupé: on réessaiera au prochain tour.
+    } finally {
+      _checking = false;
     }
   }
 
   Future<void> _resend() async {
     try {
       await FirebaseAuth.instance.currentUser?.sendEmailVerification();
+      if (!mounted) return;
       setState(() {
-        _info = 'Email envoye. Verifiez aussi vos spams.';
+        _info = 'E-mail envoyé. Vérifiez aussi vos spams.';
         _cooldown = 60;
       });
       _cooldownTimer?.cancel();
       _cooldownTimer = Timer.periodic(const Duration(seconds: 1), (t) {
-        if (_cooldown <= 1) {
+        if (!mounted || _cooldown <= 1) {
           t.cancel();
         }
-        if (mounted) setState(() => _cooldown--);
+        if (mounted) setState(() => _cooldown = _cooldown > 0 ? _cooldown - 1 : 0);
       });
     } on FirebaseAuthException catch (e) {
+      if (!mounted) return;
       setState(() => _info = e.code == 'too-many-requests'
-          ? 'Trop de demandes. Reessayez plus tard.'
-          : 'Erreur: ${e.code}');
+          ? 'Trop de demandes. Réessayez plus tard.'
+          : 'Erreur : ${e.code}');
     }
   }
 
@@ -83,12 +94,12 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                     size: 64, color: kInk),
               ),
               const SizedBox(height: 28),
-              const Text('Verifiez votre email',
+              const Text('Vérifiez votre e-mail',
                   style: TextStyle(
                       fontSize: 26, fontWeight: FontWeight.w800, color: kInk)),
               const SizedBox(height: 12),
               Text(
-                  'Nous avons envoye un lien de verification a\n$email\n'
+                  'Nous avons envoyé un lien de vérification à\n$email\n'
                   'Cliquez dessus pour activer votre compte.',
                   textAlign: TextAlign.center,
                   style: const TextStyle(height: 1.5, color: kInk)),
@@ -98,7 +109,7 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                   height: 22,
                   child: CircularProgressIndicator(strokeWidth: 2.5)),
               const SizedBox(height: 8),
-              const Text('En attente de verification...',
+              const Text('En attente de vérification...',
                   style: TextStyle(fontSize: 12, color: Colors.grey)),
               if (_info != null) ...[
                 const SizedBox(height: 12),
@@ -120,7 +131,7 @@ class _VerifyEmailViewState extends State<VerifyEmailView> {
                   onPressed: _cooldown > 0 ? null : _resend,
                   child: Text(_cooldown > 0
                       ? 'Renvoyer ($_cooldown s)'
-                      : "Renvoyer l'email"),
+                      : "Renvoyer l'e-mail"),
                 ),
               ),
               TextButton(

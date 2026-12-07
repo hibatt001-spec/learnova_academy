@@ -1,0 +1,38 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function validProgress(d) {
+      return d.keys().hasOnly([
+          'stepsDone', 'lessons', 'quizzes', 'studySeconds',
+          'streak', 'lastStudyDay', 'todayDay', 'todayLessons'
+        ])
+        && (!('stepsDone' in d) || d.stepsDone is map)
+        && (!('lessons' in d) || (d.lessons is int && d.lessons >= 0 && d.lessons < 100000))
+        && (!('quizzes' in d) || (d.quizzes is int && d.quizzes >= 0 && d.quizzes < 100000))
+        && (!('studySeconds' in d) || (d.studySeconds is int && d.studySeconds >= 0 && d.studySeconds < 100000000))
+        && (!('streak' in d) || (d.streak is int && d.streak >= 0 && d.streak < 5000))
+        && (!('todayLessons' in d) || (d.todayLessons is int && d.todayLessons >= 0 && d.todayLessons < 1000))
+        && (!('lastStudyDay' in d) || (d.lastStudyDay is string && d.lastStudyDay.size() == 10))
+        && (!('todayDay' in d) || (d.todayDay is string && d.todayDay.size() == 10));
+    }
+
+    // Chaque utilisateur ne voit et ne modifie que SA progression.
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+                            && validProgress(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Tout le reste est interdit par défaut.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -57,7 +57,6 @@ class DefaultFirebaseOptions {
     projectId: 'learnova-academy',
     storageBucket: 'learnova-academy.firebasestorage.app',
   );
-
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyA0NcwgpM0BO3dIbBgZISl28ZmvYzsgQKY',
     appId: '1:471487869910:ios:6478a669305e632684aa77',
@@ -67,7 +66,6 @@ class DefaultFirebaseOptions {
     iosClientId: '471487869910-01oh64fa0m8s5d31j1ob0v96rfi7cvmn.apps.googleusercontent.com',
     iosBundleId: 'com.example.learnovaAcademy',
   );
-
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyA0NcwgpM0BO3dIbBgZISl28ZmvYzsgQKY',
     appId: '1:471487869910:ios:6478a669305e632684aa77',

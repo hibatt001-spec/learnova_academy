@@ -29,6 +29,13 @@
             {
               "client_id": "471487869910-arrtcs7h1alam0df31f10v0lmq1omumk.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "471487869910-01oh64fa0m8s5d31j1ob0v96rfi7cvmn.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.learnovaAcademy"
+              }
             }
           ]
         }

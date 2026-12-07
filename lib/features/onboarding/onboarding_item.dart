@@ -13,7 +13,7 @@ const kNavy = Color(0xFF123B5C);
 const kBg = Color(0xFFF4FBFC);
 
 class LearnovaOnboardingView extends StatefulWidget {
-  const LearnovaOnboardingView({Key? key}) : super(key: key);
+  const LearnovaOnboardingView({super.key});
 
   @override
   State<LearnovaOnboardingView> createState() => _LearnovaOnboardingViewState();
@@ -88,7 +88,7 @@ class _LearnovaOnboardingViewState extends State<LearnovaOnboardingView> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(children: const [
+                  const Row(children: [
                     Icon(Icons.school_rounded, color: kPrimary),
                     SizedBox(width: 8),
                     Text('Learnova',
@@ -289,7 +289,7 @@ class _ModulesVisual extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
             decoration: BoxDecoration(
                 color: kNavy, borderRadius: BorderRadius.circular(20)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: const [
+            child: const Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.timer_rounded, color: Colors.white, size: 16),
               SizedBox(width: 6),
               Text('15 min / jour',
@@ -367,7 +367,7 @@ class _LiyoVisual extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Row(mainAxisSize: MainAxisSize.min, children: const [
+          const Row(mainAxisSize: MainAxisSize.min, children: [
             CircleAvatar(
                 radius: 22,
                 backgroundColor: kPrimary,
@@ -395,7 +395,7 @@ class _LiyoVisual extends StatelessWidget {
                 false),
           ),
           const SizedBox(height: 16),
-          Wrap(spacing: 8, children: const [
+          const Wrap(spacing: 8, children: [
             Chip(label: Text('Résumé')),
             Chip(label: Text('Exercices')),
             Chip(label: Text('Exemples')),
@@ -443,7 +443,7 @@ class _RewardsVisual extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
                 color: Colors.white, borderRadius: BorderRadius.circular(18)),
-            child: Row(mainAxisSize: MainAxisSize.min, children: const [
+            child: const Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.local_fire_department_rounded,
                   color: Colors.deepOrange),
               SizedBox(width: 8),
@@ -477,9 +477,9 @@ class _RewardsVisual extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           // Badges
-          Row(
+          const Row(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: const [
+            children: [
               _Badge(Icons.star_rounded, Color(0xFFFFB703)),
               _Badge(Icons.emoji_events_rounded, kPrimary),
               _Badge(Icons.rocket_launch_rounded, kTeal),
