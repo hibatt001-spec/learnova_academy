@@ -1,0 +1,53 @@
+﻿
+SVT - Bac - Sciences expÚrimentales
+
+Chapitre 1 : La fonction reproductrice chez l'homme
+  1.1  DÚcouvrir l'appareil gÚnital masculin  (~20 min, cours)
+        -> Les organes de l'appareil gÚnital de l'homme et le r¶le de chacun
+  1.2  Le testicule : une double fonction  (~20 min, cours)
+        -> Le testicule est une glande double : il fabrique des spermatozo´des ET une hormone, la testostÚrone
+  1.3  Le spermatozo´de et la spermatogenÞse  (~25 min, cours)
+        -> Le spermatozo´de est fabriquÚ dans les tubes sÚminifÞres par la spermatogenÞse, en 4 phases
+  1.4  RÚgulation du testicule (1) : hypophyse et hypothalamus  (~25 min, cours)
+        -> L'hypophyse et l'hypothalamus commandent le testicule grÔce Ó des hormones : GnRH, FSH, LH
+  1.5  RÚgulation du testicule (2) : le rÚtrocontr¶le  (~20 min, cours)
+        -> Le testicule freine lui-mÛme sa propre stimulation : c'est le rÚtrocontr¶le nÚgatif
+  1.6  ╔valuation du chapitre 1  (~25 min, Úvaluation)
+        -> VÚrifier que tu ma¯trises tout le chapitre 1, comme Ó l'examen
+
+Chapitre 2 : La fonction reproductrice chez la femme
+  2.1  L'appareil gÚnital fÚminin  (~20 min, cours)
+        -> Les organes de l'appareil gÚnital de la femme, leur r¶le, et ce qui change Ó la pubertÚ
+  2.2  Du follicule Ó l'ovocyte : le gamÞte femelle  (~25 min, cours)
+        -> Un follicule grandit dans l'ovaire pour libÚrer un ovocyte : c'est la production du gamÞte femelle
+  2.3  Le cycle ovarien et le cycle utÚrin  (~25 min, cours)
+        -> Le cycle sexuel de la femme : l'ovaire et l'utÚrus changent en mÛme temps pendant 28 jours
+  2.4  Les hormones ovariennes  (~20 min, cours)
+        -> L'ovaire commande l'utÚrus par deux hormones : l'£stradiol et la progestÚrone
+  2.5  Le contr¶le du cycle ovarien par l'hypophyse et l'hypothalamus  (~20 min, cours)
+        -> L'hypophyse et l'hypothalamus commandent l'ovaire grÔce Ó la GnRH, la FSH et la LH
+  2.6  Les rÚtrocontr¶les ovariens et le schÚma de synthÞse  (~25 min, cours)
+        -> L'ovaire agit en retour sur l'hypophyse : rÚtrocontr¶le nÚgatif et positif, et schÚma de synthÞse
+  2.7  ╔valuation du chapitre 2  (~25 min, Úvaluation)
+        -> VÚrifier que tu ma¯trises tout le chapitre 2, comme Ó l'examen
+
+Chapitre 3 : La procrÚation
+  3.1  Les conditions de la fÚcondation  (~20 min, cours)
+        -> Pour qu'il y ait fÚcondation, il faut un sperme fÚcondant, le bon moment du cycle et des voies gÚnitales saines
+  3.2  Les Útapes de la fÚcondation  (~25 min, cours)
+        -> De la rencontre des gamÞtes Ó la fusion des deux noyaux : un seul spermatozo´de fÚconde l'ovocyte
+  3.3  De l'£uf Ó la nidation  (~20 min, cours)
+        -> L'£uf se divise en descendant vers l'utÚrus puis s'implante dans la muqueuse utÚrine
+  3.4  Le placenta  (~20 min, cours)
+        -> Le placenta nourrit, protÞge et envoie des hormones pour maintenir la grossesse
+  3.5  La contraception hormonale : la pilule  (~20 min, cours)
+        -> La pilule contient des hormones de synthÞse qui bloquent l'ovulation et empÛchent la nidation
+  3.6  StÚrilitÚ et procrÚation mÚdicalement assistÚe  (~25 min, cours)
+        -> Quand la procrÚation naturelle est impossible, la FIVETE reproduit la fÚcondation au laboratoire
+  3.7  HygiÞne de la grossesse (1) : tabac, alcool et drogues  (~25 min, cours)
+        -> Le placenta ne protÞge pas de tout : tabac, alcool et drogues menacent le f£tus
+  3.8  HygiÞne de la grossesse (2) : infections, pollution et prÚvention  (~20 min, cours)
+        -> On peut protÚger la grossesse : vaccins, soins avant la grossesse et bonnes habitudes
+  3.9  ╔valuation du chapitre 3  (~25 min, Úvaluation)
+        -> VÚrifier que tu ma¯trises tout le chapitre 3, comme Ó l'examen
+

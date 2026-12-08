@@ -1,0 +1,70 @@
+{
+  "matiere": "Python",
+  "niveau": "Mastère / Université",
+  "section": "MRE",
+  "livre": "cours_svt/cours__programmation_python.pdf",
+  "decalage_pages": "auto",
+  "chapitres": [
+    {
+      "id": 1,
+      "theme": "Découvrir Python",
+      "titre": "Introduction à la programmation Python",
+      "pages": [3, 15],
+      "seances": [
+        {"id":"P1.1","titre":"Introduction à la programmation","idee_centrale":"Comprendre ce qu'est un programme et pourquoi Python est utilisé","duree_min":20,"type":"cours","pages":[[3,8]],"objectifs":["Comprendre la programmation","Découvrir Python","Connaître l'environnement Python"],"a_couvrir":["Le langage Python","L'interpréteur","Les bases de l'environnement Python","Python et l'intelligence artificielle"],"hors_perimetre":["La syntaxe avancée des fonctions","Le calcul matriciel"],"questions_verification":[{"question":"Qu'est-ce qu'un programme ?","reponse_attendue":"Une suite d'instructions exécutées par un ordinateur."}]}
+      ]
+    },
+    {
+      "id": 2,
+      "theme": "Variables et types",
+      "titre": "Les variables",
+      "pages": [16, 35],
+      "seances": [
+        {"id":"P2.1","titre":"Définir une variable","idee_centrale":"Une variable stocke une valeur dans la mémoire du programme","duree_min":20,"type":"cours","pages":[[16,21]],"objectifs":["Créer une variable","Comprendre l'affectation","Nommer correctement une variable"],"a_couvrir":["Affectation","Références","Noms de variables"],"hors_perimetre":["Les structures complexes"],"questions_verification":[{"question":"Que réalise l'instruction x = 5 ?","reponse_attendue":"Elle affecte la valeur 5 à la variable x."}]},
+        {"id":"P2.2","titre":"Les types et les opérations","idee_centrale":"Chaque donnée possède un type qui définit les opérations possibles","duree_min":25,"type":"cours","pages":[[22,35]],"objectifs":["Connaître les types principaux","Réaliser des opérations","Convertir une valeur"],"a_couvrir":["int, float, bool, str","Opérations arithmétiques","Chaînes de caractères","Conversion de type"],"hors_perimetre":["Les conteneurs"],"questions_verification":[{"question":"Quelle fonction convertit une chaîne en entier ?","reponse_attendue":"La fonction int()."}]}
+      ]
+    },
+    {
+      "id": 3,
+      "theme": "Structures de contrôle",
+      "titre": "Conditions et boucles",
+      "pages": [36, 48],
+      "seances": [
+        {"id":"P3.1","titre":"Les structures conditionnelles","idee_centrale":"if, elif et else permettent d'exécuter du code selon une condition","duree_min":25,"type":"cours","pages":[[36,42]],"objectifs":["Comprendre les conditions","Utiliser if et else","Comparer des valeurs"],"a_couvrir":["if","else","elif","Opérateurs logiques"],"hors_perimetre":["Les boucles avancées"],"questions_verification":[{"question":"Quand else est-il exécuté ?","reponse_attendue":"Quand aucune condition précédente n'est vraie."}]},
+        {"id":"P3.2","titre":"Les structures répétitives","idee_centrale":"while et for répétent un traitement jusqu'à une condition ou sur une séquence","duree_min":25,"type":"cours","pages":[[43,48]],"objectifs":["Utiliser while","Utiliser for","Éviter les boucles infinies"],"a_couvrir":["Boucle while","Boucle for","range","break et continue"],"hors_perimetre":["Les itérateurs personnalisés"],"questions_verification":[{"question":"Quelle boucle convient pour parcourir une liste ?","reponse_attendue":"La boucle for."}]}
+      ]
+    },
+    {
+      "id": 4,
+      "theme": "Conteneurs",
+      "titre": "Listes, tuples, dictionnaires et ensembles",
+      "pages": [49, 74],
+      "seances": [
+        {"id":"P4.1","titre":"Les listes","idee_centrale":"Une liste regroupe plusieurs valeurs modifiables dans un ordre précis","duree_min":25,"type":"cours","pages":[[49,56]],"objectifs":["Créer une liste","Lire un élément","Modifier une liste"],"a_couvrir":["Création","Indexation","Découpage","Méthodes principales"],"hors_perimetre":["Les expressions avancées"],"questions_verification":[{"question":"Comment accède-t-on au premier élément d'une liste ?","reponse_attendue":"Avec l'indice 0 : liste[0]."}]},
+        {"id":"P4.2","titre":"Tuples, dictionnaires et ensembles","idee_centrale":"Chaque conteneur Python répond à un besoin différent","duree_min":25,"type":"cours","pages":[[57,74]],"objectifs":["Distinguer les conteneurs","Utiliser un dictionnaire","Comprendre l'unicité des ensembles"],"a_couvrir":["Tuple","Dictionnaire clé-valeur","Ensemble"],"hors_perimetre":["Les collections avancées"],"questions_verification":[{"question":"Quelle structure associe une clé à une valeur ?","reponse_attendue":"Le dictionnaire."}]}
+      ]
+    },
+    {
+      "id": 5,
+      "theme": "Calcul scientifique",
+      "titre": "Tableaux avec NumPy",
+      "pages": [75, 93],
+      "seances": [
+        {"id":"P5.1","titre":"Découvrir NumPy","idee_centrale":"NumPy fournit des tableaux efficaces pour le calcul scientifique","duree_min":25,"type":"cours","pages":[[75,82]],"objectifs":["Importer NumPy","Créer un array","Accéder aux éléments"],"a_couvrir":["Importation","Objet ndarray","Dimensions","Indexation"],"hors_perimetre":["La vectorisation avancée"],"questions_verification":[{"question":"Quelle bibliothèque Python sert aux tableaux numériques ?","reponse_attendue":"NumPy."}]},
+        {"id":"P5.2","titre":"Calcul matriciel","idee_centrale":"Les arrays permettent les calculs sur les vecteurs et les matrices","duree_min":25,"type":"cours","pages":[[83,93]],"objectifs":["Réaliser des opérations matricielles","Manipuler les dimensions","Résoudre un exercice simple"],"a_couvrir":["Addition","Produit matriciel","Transpose","Opérations élémentaires"],"hors_perimetre":["Les algorithmes numériques avancés"],"questions_verification":[{"question":"Quelle opération NumPy réalise un produit matriciel ?","reponse_attendue":"La fonction dot() ou l'opérateur @."}]}
+      ]
+    },
+    {
+      "id": 6,
+      "theme": "Fonctions et modules",
+      "titre": "Fonctions et réutilisation du code",
+      "pages": [94, 125],
+      "seances": [
+        {"id":"P6.1","titre":"Créer une fonction","idee_centrale":"Une fonction regroupe un traitement réutilisable","duree_min":25,"type":"cours","pages":[[94,101]],"objectifs":["Déclarer une fonction","Passer des paramètres","Retourner une valeur"],"a_couvrir":["def","Paramètres","return","Arguments"],"hors_perimetre":["Les décorateurs"],"questions_verification":[{"question":"Quel mot-clé crée une fonction ?","reponse_attendue":"Le mot-clé def."}]},
+        {"id":"P6.2","titre":"Portée des variables et modules","idee_centrale":"Une variable peut être locale ou globale selon son contexte","duree_min":25,"type":"cours","pages":[[102,121]],"objectifs":["Comprendre les variables locales","Importer un module","Utiliser __main__"],"a_couvrir":["Variables locales","Variables globales","Importation","Module principal"],"hors_perimetre":["Les paquets complexes"],"questions_verification":[{"question":"Que signifie une variable locale ?","reponse_attendue":"Elle existe uniquement dans la fonction où elle est définie."}]},
+        {"id":"P6.3","titre":"Fonctions lambda","idee_centrale":"Une fonction lambda est une petite fonction anonyme sur une seule ligne","duree_min":20,"type":"cours","pages":[[122,125]],"objectifs":["Créer une fonction lambda","Comprendre son usage","Lire une expression lambda"],"a_couvrir":["lambda","Expression compacte","Cas d'utilisation simples"],"hors_perimetre":["Les fonctions de programmation fonctionnelle avancées"],"questions_verification":[{"question":"Lambda crée quel type de fonction ?","reponse_attendue":"Une fonction anonyme."}]} ,
+        {"id":"P6.4","titre":"Exercices sur les fonctions","idee_centrale":"Mettre en pratique les fonctions, la portée et les modules","duree_min":25,"type":"exercices","pages":[[125,125]],"objectifs":["Résoudre les exercices proposés","Analyser un énoncé","Construire une fonction"],"a_couvrir":["Fonction entière","Parcours de valeurs","Première différence trouvée"],"hors_perimetre":["Les solutions en dehors du cours"],"questions_verification":[{"question":"Pourquoi écrire une fonction pour résoudre un problème ?","reponse_attendue":"Pour rendre le traitement réutilisable et plus lisible."}]}
+      ]
+    }
+  ]
+}

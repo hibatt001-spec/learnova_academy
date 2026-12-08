@@ -1,0 +1,1031 @@
+{
+  "matiere": "SVT",
+  "niveau": "Bac",
+  "section": "Sciences expérimentales",
+  "livre": "cours_svt/cours__manuel_svt_4sc.pdf",
+  "decalage_pages": "auto",
+  "chapitres": [
+    {
+      "id": 1,
+      "theme": "Reproduction humaine et santé",
+      "titre": "La fonction reproductrice chez l'homme",
+      "pages": [
+        6,
+        25
+      ],
+      "seances": [
+        {
+          "id": "1.1",
+          "titre": "Découvrir l'appareil génital masculin",
+          "idee_centrale": "Les organes de l'appareil génital de l'homme et le rôle de chacun",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              6,
+              9
+            ],
+            [
+              16,
+              17
+            ]
+          ],
+          "objectifs": [
+            "Définir la puberté et distinguer caractères sexuels primaires et secondaires",
+            "Nommer les organes de l'appareil génital masculin et dire le rôle de chacun",
+            "Distinguer gonades, voies génitales, glandes annexes et organe de copulation"
+          ],
+          "a_couvrir": [
+            "La puberté chez le garçon (vers 12-13 ans) et ses manifestations",
+            "Caractères sexuels primaires (organes génitaux externes, glandes annexes) et secondaires (voix, pilosité, musculature...)",
+            "Organisation de l'appareil génital : testicules, épididyme, canaux déférents, urètre, vésicules séminales, prostate, glandes de Cowper, pénis",
+            "Rôle de chaque organe (épididyme : transit et maturation des spermatozoïdes ; vésicules séminales : liquide nutritif riche en fructose ; prostate : liquide laiteux riche en enzymes ; glandes de Cowper : liquide diluant)",
+            "Le sperme : mélange de liquide séminal, de liquide prostatique et de spermatozoïdes",
+            "Rappel très bref : une hormone est un messager chimique transporté par le sang qui agit sur des cellules cibles possédant des récepteurs spécifiques"
+          ],
+          "hors_perimetre": [
+            "Le fonctionnement interne du testicule (séance 1.2)",
+            "La formation des spermatozoïdes (séance 1.3)",
+            "La régulation hormonale (séances 1.4 et 1.5)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Cite trois caractères sexuels secondaires chez le garçon.",
+              "reponse_attendue": "Par exemple : modification de la voix, apparition des poils (pubis, aisselles, visage), développement de la musculature."
+            },
+            {
+              "question": "Quel est le rôle de l'épididyme ?",
+              "reponse_attendue": "Il est le lieu de transit et de maturation des spermatozoïdes."
+            }
+          ]
+        },
+        {
+          "id": "1.2",
+          "titre": "Le testicule : une double fonction",
+          "idee_centrale": "Le testicule est une glande double : il fabrique des spermatozoïdes ET une hormone, la testostérone",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              10,
+              13
+            ],
+            [
+              17,
+              17
+            ]
+          ],
+          "objectifs": [
+            "Déduire les deux fonctions du testicule à partir de faits (eunuques, cryptorchidie)",
+            "Décrire la structure du testicule : tubes séminifères et tissu interstitiel",
+            "Relier chaque fonction à sa structure",
+            "Retenir le rôle de la testostérone"
+          ],
+          "a_couvrir": [
+            "Texte A (eunuques : stériles, caractères sexuels secondaires peu développés) et texte B (cryptorchidie : stérilité mais caractères sexuels secondaires normaux)",
+            "Structure du testicule : 200 à 300 lobules, 1 à 4 tubes séminifères par lobule, tissu interstitiel entre les tubes (cellules de Leydig, riche en capillaires)",
+            "Dualité structurale et fonctionnelle : fonction exocrine (spermatozoïdes, dans les tubes séminifères) et fonction endocrine (testostérone, dans le tissu interstitiel)",
+            "Les expériences de castration, greffe d'un fragment de testicule et injection d'extraits testiculaires ou de testostérone",
+            "La testostérone : hormone mâle principale (androgènes), détermine les caractères sexuels primaires et secondaires à la puberté puis leur maintien ; action ciblée grâce à des récepteurs spécifiques dans les cellules cibles"
+          ],
+          "hors_perimetre": [
+            "Le spermatozoïde et la spermatogenèse (séance 1.3)",
+            "La régulation par l'hypophyse et l'hypothalamus (séances 1.4 et 1.5)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Pourquoi un homme cryptorchide est-il stérile alors que ses caractères sexuels secondaires sont normaux ?",
+              "reponse_attendue": "La température de l'abdomen empêche la production des spermatozoïdes dans les tubes séminifères (stérilité), mais le tissu interstitiel continue à sécréter la testostérone, donc les caractères sexuels secondaires sont normaux."
+            },
+            {
+              "question": "Quelle hormone est sécrétée par le tissu interstitiel du testicule, et quel est son rôle ?",
+              "reponse_attendue": "La testostérone : elle détermine l'apparition des caractères sexuels à la puberté puis leur maintien."
+            }
+          ]
+        },
+        {
+          "id": "1.3",
+          "titre": "Le spermatozoïde et la spermatogenèse",
+          "idee_centrale": "Le spermatozoïde est fabriqué dans les tubes séminifères par la spermatogenèse, en 4 phases",
+          "duree_min": 25,
+          "type": "cours",
+          "pages": [
+            [
+              7,
+              7
+            ],
+            [
+              12,
+              13
+            ],
+            [
+              17,
+              19
+            ]
+          ],
+          "objectifs": [
+            "Décrire le spermatozoïde et relier sa structure à sa fonction",
+            "Distinguer les cellules de la lignée germinale et les cellules de Sertoli",
+            "Décrire les quatre phases de la spermatogenèse",
+            "Localiser la réduction chromosomique et nommer les deux divisions de la méiose",
+            "Retenir le nombre de chromosomes à chaque stade (2n = 46 ou n = 23)"
+          ],
+          "a_couvrir": [
+            "Le spermatozoïde : tête (noyau haploïde n = 23 chromosomes, acrosome), pièce intermédiaire (mitochondries), queue (flagelle) ; lien structure-fonction",
+            "Rappel de la méiose : deux divisions, la première réductionnelle, la deuxième équationnelle ; passage de 2n à n chromosomes",
+            "Organisation de la paroi d'un tube séminifère de la périphérie vers la lumière : spermatogonies (2n), spermatocytes I (2n), spermatocytes II (n), spermatides (n), spermatozoïdes (n)",
+            "Rôle des cellules de Sertoli : soutien, nutrition, sécrétion",
+            "Les 4 phases : multiplication (mitoses des spermatogonies), accroissement (spermatocytes I), maturation (méiose), différenciation ou spermiogenèse (spermatides vers spermatozoïdes)",
+            "Durée de la spermatogenèse chez l'homme : 74 jours"
+          ],
+          "hors_perimetre": [
+            "La régulation hormonale de la spermatogenèse (séances 1.4 et 1.5)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Pourquoi le spermatozoïde possède-t-il de nombreuses mitochondries dans sa pièce intermédiaire ?",
+              "reponse_attendue": "Pour fournir l'énergie nécessaire aux mouvements du flagelle."
+            },
+            {
+              "question": "Pendant quelle phase se produit la réduction du nombre de chromosomes ?",
+              "reponse_attendue": "Pendant la phase de maturation, grâce à la méiose."
+            }
+          ]
+        },
+        {
+          "id": "1.4",
+          "titre": "Régulation du testicule (1) : hypophyse et hypothalamus",
+          "idee_centrale": "L'hypophyse et l'hypothalamus commandent le testicule grâce à des hormones : GnRH, FSH, LH",
+          "duree_min": 25,
+          "type": "cours",
+          "pages": [
+            [
+              13,
+              15
+            ],
+            [
+              20,
+              20
+            ]
+          ],
+          "objectifs": [
+            "Expliquer pourquoi un système de régulation est nécessaire",
+            "Montrer que l'hypophyse contrôle le testicule grâce à la FSH et à la LH",
+            "Montrer que l'hypothalamus contrôle l'hypophyse grâce à la GnRH",
+            "Expliquer ce que signifie une sécrétion pulsatile"
+          ],
+          "a_couvrir": [
+            "Le besoin de régulation : la testostérone est constamment dégradée (taux plasmatique stable) et les spermatozoïdes évacués doivent être remplacés",
+            "Hypophyse et hypothalamus : position et liens anatomiques",
+            "Expériences : hypophysectomie (atrophie des testicules, arrêt de la spermatogenèse et de la testostérone) et injection d'extraits hypophysaires",
+            "Rôle de la LH (cellules interstitielles de Leydig, sécrétion de testostérone) et de la FSH (cellules de Sertoli, synthèse de l'ABP, spermatogenèse)",
+            "Lésions de l'hypothalamus et GnRH : neurohormone qui stimule la sécrétion de FSH et de LH",
+            "Sécrétion pulsatile : un pic de GnRH toutes les 90 minutes ; relation de causalité GnRH vers LH vers testostérone"
+          ],
+          "hors_perimetre": [
+            "Le rétrocontrôle de la testostérone et l'inhibine (séance 1.5)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Quelle hormone stimule la sécrétion de testostérone, et sur quelles cellules agit-elle ?",
+              "reponse_attendue": "La LH, qui agit sur les cellules interstitielles (cellules de Leydig)."
+            },
+            {
+              "question": "Quel est le rôle de la GnRH ?",
+              "reponse_attendue": "C'est une neurohormone hypothalamique qui stimule la sécrétion de FSH et de LH par l'hypophyse."
+            }
+          ]
+        },
+        {
+          "id": "1.5",
+          "titre": "Régulation du testicule (2) : le rétrocontrôle",
+          "idee_centrale": "Le testicule freine lui-même sa propre stimulation : c'est le rétrocontrôle négatif",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              15,
+              16
+            ],
+            [
+              20,
+              21
+            ]
+          ],
+          "objectifs": [
+            "Expliquer le rétrocontrôle négatif exercé par les testicules",
+            "Interpréter les expériences de castration et d'injection de testostérone",
+            "Expliquer le rôle de l'ABP et de l'inhibine",
+            "Construire un schéma fonctionnel de la régulation"
+          ],
+          "a_couvrir": [
+            "Expériences : castration bilatérale (élévation de FSH et LH) et injection massive de testostérone (arrêt des pulses de GnRH, FSH, LH)",
+            "Définition du rétrocontrôle négatif (feed-back négatif) et stabilité du taux de testostérone",
+            "Raisonnement : hausse de testostérone qui entraîne un freinage, baisse de gonadostimulines et baisse de testostérone ; baisse de testostérone qui lève l'inhibition, hausse de gonadostimulines et hausse de testostérone",
+            "L'ABP (protéine fabriquée par les cellules de Sertoli qui lie la testostérone et la concentre dans les tubes séminifères)",
+            "L'inhibine (hormone des cellules de Sertoli qui freine la sécrétion de FSH)",
+            "Schéma de synthèse : hypothalamus, GnRH, hypophyse, FSH et LH, testicule, testostérone et rétrocontrôle"
+          ],
+          "hors_perimetre": [
+            "Les rôles détaillés de FSH, LH et GnRH déjà vus en séance 1.4"
+          ],
+          "questions_verification": [
+            {
+              "question": "Que se passe-t-il quand le taux de testostérone baisse en dessous de la normale ?",
+              "reponse_attendue": "L'inhibition sur l'axe hypothalamo-hypophysaire est levée, la production de gonadostimulines augmente, le testicule est plus stimulé et sécrète davantage de testostérone."
+            },
+            {
+              "question": "Quelle hormone des cellules de Sertoli exerce un rétrocontrôle négatif sur la FSH ?",
+              "reponse_attendue": "L'inhibine."
+            }
+          ]
+        },
+        {
+          "id": "1.6",
+          "titre": "Évaluation du chapitre 1",
+          "idee_centrale": "Vérifier que tu maîtrises tout le chapitre 1, comme à l'examen",
+          "duree_min": 25,
+          "type": "evaluation",
+          "pages": [
+            [
+              16,
+              25
+            ]
+          ],
+          "objectifs": [
+            "Réviser l'ensemble du chapitre 1",
+            "S'entraîner à rédiger des réponses attendues au bac (analyser, déduire, justifier)"
+          ],
+          "a_couvrir": [
+            "Révision globale : appareil génital masculin, double fonction du testicule, spermatozoïde, spermatogenèse, testostérone, FSH, LH, GnRH, rétrocontrôle",
+            "QCM 1 : spermatogenèse, testostérone, rétrocontrôle, gonadostimulines",
+            "Exercice 2 : identifier trois phases de division cellulaire (schémas A, B, C) et les replacer dans l'ordre",
+            "Exercice 3 : relations testicules-hypophyse (castration, castration unilatérale, ablation de l'hypophyse) et schéma récapitulatif",
+            "Exercice 4 (avec corrigé du manuel) : relation hypothalamus-hypophyse, rôle de la LH, rétrocontrôle, schéma de synthèse",
+            "Exercice 5 : lésion de l'hypophyse chez un homme, explication des troubles et propositions de traitement"
+          ],
+          "hors_perimetre": [
+            "Tout ce qui concerne la femme (chapitre 2) et la procréation (chapitre 3)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Distingue caractères sexuels primaires et secondaires chez l'homme, avec des exemples.",
+              "reponse_attendue": "Primaires : organes génitaux externes et glandes annexes. Secondaires : voix, pilosité, musculature, apparus à la puberté."
+            },
+            {
+              "question": "Quelles sont les deux fonctions du testicule ? À quelle structure est liée chacune ?",
+              "reponse_attendue": "Exocrine : spermatozoïdes (tubes séminifères). Endocrine : testostérone (tissu interstitiel, cellules de Leydig)."
+            },
+            {
+              "question": "Cite les 4 phases de la spermatogenèse et indique celle où se fait la réduction chromosomique.",
+              "reponse_attendue": "Multiplication, accroissement, maturation (méiose : réduction 2n vers n), différenciation (spermiogenèse)."
+            },
+            {
+              "question": "Décris la structure d'un spermatozoïde et relie-la à sa fonction.",
+              "reponse_attendue": "Tête (noyau haploïde n = 23 + acrosome pour pénétrer l'ovocyte), pièce intermédiaire (mitochondries : énergie), flagelle (mobilité)."
+            },
+            {
+              "question": "Quels sont les rôles de la LH, de la FSH et de la GnRH ?",
+              "reponse_attendue": "LH : cellules de Leydig, sécrétion de testostérone. FSH : cellules de Sertoli, spermatogenèse. GnRH : neurohormone hypothalamique stimulant FSH et LH, sécrétion pulsatile."
+            },
+            {
+              "question": "Après une castration bilatérale, comment évoluent FSH et LH ? Explique.",
+              "reponse_attendue": "Elles augmentent : plus de testostérone donc plus de rétrocontrôle négatif sur l'hypothalamus et l'hypophyse."
+            },
+            {
+              "question": "Explique comment le taux de testostérone reste stable.",
+              "reponse_attendue": "Rétrocontrôle négatif : taux élevé, baisse de FSH et LH, baisse de testostérone ; taux bas, inhibition levée, hausse de FSH et LH, hausse de testostérone."
+            },
+            {
+              "question": "Quel est le rôle de l'inhibine et de l'ABP ?",
+              "reponse_attendue": "Inhibine : sécrétée par les cellules de Sertoli, freine la FSH. ABP : protéine qui lie la testostérone et la concentre dans les tubes séminifères."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "theme": "Reproduction humaine et santé",
+      "titre": "La fonction reproductrice chez la femme",
+      "pages": [
+        26,
+        56
+      ],
+      "seances": [
+        {
+          "id": "2.1",
+          "titre": "L'appareil génital féminin",
+          "idee_centrale": "Les organes de l'appareil génital de la femme, leur rôle, et ce qui change à la puberté",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              26,
+              28
+            ],
+            [
+              44,
+              44
+            ]
+          ],
+          "objectifs": [
+            "Reconnaître les organes de l'appareil génital féminin et leurs fonctions",
+            "Décrire la puberté et le cycle menstruel de manière générale"
+          ],
+          "a_couvrir": [
+            "La puberté chez la fille (vers 11-12 ans), les caractères sexuels secondaires, les règles, le cycle menstruel, la ménopause (45 à 55 ans)",
+            "Organes : ovaires (gonades), pavillon, trompes, utérus, vagin (voies génitales et organe de copulation), organes génitaux externes (vulve)",
+            "Fonctions : ovaires (gamètes femelles et hormones sexuelles femelles), pavillon (reçoit l'ovocyte), trompe (conduit l'ovocyte ou l'œuf vers l'utérus), utérus (nidation et grossesse), vagin (organe de copulation)"
+          ],
+          "hors_perimetre": [
+            "Les follicules, l'ovogenèse et l'ovocyte (séance 2.2)",
+            "Les cycles ovarien et utérin (séance 2.3)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Quel est le rôle de la trompe de Fallope ?",
+              "reponse_attendue": "Elle conduit l'ovocyte (ou l'œuf) vers l'utérus ; c'est aussi le lieu de la fécondation."
+            },
+            {
+              "question": "Quand se produit l'ovulation dans un cycle de 28 jours ?",
+              "reponse_attendue": "Vers le 14e jour du cycle."
+            }
+          ]
+        },
+        {
+          "id": "2.2",
+          "titre": "Du follicule à l'ovocyte : le gamète femelle",
+          "idee_centrale": "Un follicule grandit dans l'ovaire pour libérer un ovocyte : c'est la production du gamète femelle",
+          "duree_min": 25,
+          "type": "cours",
+          "pages": [
+            [
+              28,
+              32
+            ],
+            [
+              44,
+              46
+            ]
+          ],
+          "objectifs": [
+            "Décrire la structure de l'ovocyte II et le comparer au spermatozoïde",
+            "Décrire les stades de développement d'un follicule",
+            "Décrire les phases de l'ovogenèse et les deux blocages de la méiose",
+            "Comparer ovogenèse et spermatogenèse"
+          ],
+          "a_couvrir": [
+            "L'ovulation vers le 14e jour du cycle : expulsion d'un ovocyte",
+            "Structure de l'ovocyte II : sphérique d'environ 100 microns, gros noyau haploïde à 23 chromosomes bloqué en métaphase II, 1er globule polaire, zone pellucide, corona radiata, cytoplasme riche en réserves",
+            "Comparaison ovocyte II et spermatozoïde : seul point commun l'haploïdie ; différences de forme, taille, réserves et mobilité",
+            "Définition d'un follicule : structure ovarienne de cellules folliculaires qui renferme l'ovocyte",
+            "Les stades : follicule primordial, primaire, secondaire (thèque interne et externe), tertiaire ou cavitaire, mûr ou de De Graaf (grande cavité, fait saillie à la surface de l'ovaire)",
+            "Ovogenèse : multiplication des ovogonies par mitoses avant la naissance, accroissement (ovocytes I dans les follicules primordiaux), maturation (1re division de méiose juste avant l'ovulation)",
+            "Les blocages : ovocyte I en prophase I jusqu'à la puberté, ovocyte II en métaphase II jusqu'à la fécondation",
+            "Le 1er globule polaire ; les chiffres clés : environ 7 millions d'ovocytes avant la naissance, environ 40 000 à la puberté, environ 400 ovocytes pondus",
+            "Comparaison avec la spermatogenèse : début avant la naissance et non à la puberté, un seul ovocyte II au lieu de quatre spermatides, pas de différenciation"
+          ],
+          "hors_perimetre": [
+            "Les cycles ovarien et utérin (séance 2.3)",
+            "Les hormones (séances 2.4 à 2.6)"
+          ],
+          "questions_verification": [
+            {
+              "question": "À quels stades l'ovocyte reste-t-il bloqué avant d'être fécondé ?",
+              "reponse_attendue": "L'ovocyte I est bloqué en prophase I jusqu'à la puberté, puis l'ovocyte II est bloqué en métaphase II jusqu'à la fécondation."
+            },
+            {
+              "question": "Quel est le point commun entre l'ovocyte II et le spermatozoïde ?",
+              "reponse_attendue": "Les deux sont des cellules haploïdes à n = 23 chromosomes."
+            }
+          ]
+        },
+        {
+          "id": "2.3",
+          "titre": "Le cycle ovarien et le cycle utérin",
+          "idee_centrale": "Le cycle sexuel de la femme : l'ovaire et l'utérus changent en même temps pendant 28 jours",
+          "duree_min": 25,
+          "type": "cours",
+          "pages": [
+            [
+              33,
+              36
+            ],
+            [
+              47,
+              47
+            ]
+          ],
+          "objectifs": [
+            "Décrire les trois phases du cycle ovarien",
+            "Décrire les modifications de l'utérus au cours du cycle",
+            "Expliquer l'origine de la menstruation"
+          ],
+          "a_couvrir": [
+            "Cycle ovarien d'environ 28 jours : phase folliculaire (préovulatoire), ovulation (14e jour), phase lutéale (corps jaune)",
+            "Formation du corps jaune à partir du follicule rompu ; développement maximal vers le 21e jour ; en l'absence de fécondation il régresse (corps blanc), en cas de fécondation il persiste jusqu'à la 11e semaine puis le placenta le relaie",
+            "Cycle utérin : menstruation (4 à 5 jours), phase postmenstruelle (épaississement de 1 à 3 mm, prolifération des vaisseaux, glandes en tubes), phase prémenstruelle (3 à 7 mm, dentelle utérine, artérioles spiralées)",
+            "Le sens de ces modifications : préparer l'implantation de l'embryon ; sinon la partie supérieure de la muqueuse meurt, tombe et le sang s'écoule",
+            "La glaire cervicale (dense et à maillage serré aux jours 8 et 24, filante et à maillage lâche vers le 14e jour) et les contractions du myomètre"
+          ],
+          "hors_perimetre": [
+            "Les hormones qui expliquent ces modifications (séance 2.4)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Que devient le follicule mûr après l'ovulation ?",
+              "reponse_attendue": "Il se transforme en corps jaune."
+            },
+            {
+              "question": "Pourquoi les règles apparaissent-elles quand il n'y a pas de fécondation ?",
+              "reponse_attendue": "La partie supérieure de la muqueuse utérine, devenue inutile, meurt par arrêt de la circulation sanguine et tombe ; les artérioles s'ouvrent et le sang s'écoule par le vagin."
+            }
+          ]
+        },
+        {
+          "id": "2.4",
+          "titre": "Les hormones ovariennes",
+          "idee_centrale": "L'ovaire commande l'utérus par deux hormones : l'œstradiol et la progestérone",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              36,
+              38
+            ],
+            [
+              48,
+              48
+            ]
+          ],
+          "objectifs": [
+            "Montrer que l'ovaire commande l'utérus par des hormones",
+            "Connaître l'origine et le rôle de l'œstradiol et de la progestérone",
+            "Expliquer le déterminisme de la menstruation et l'élévation de température"
+          ],
+          "a_couvrir": [
+            "Cycles ovarien et utérin synchrones : hypothèse d'une relation hormonale",
+            "Expériences chez la ratte : ablation de l'utérus (aucun effet sur le cycle ovarien), ovariectomie (arrêt du cycle utérin, atrophie), greffe sous-cutanée d'un fragment d'utérus, injection d'extraits ovariens",
+            "Œstrogènes (surtout œstradiol) : sécrétés avant l'ovulation par la thèque interne et la granulosa, après l'ovulation par le corps jaune ; progestérone : sécrétée par les cellules lutéiniques du corps jaune",
+            "Rôle : œstradiol qui fait épaissir la muqueuse en phase folliculaire ; œstradiol et progestérone ensemble en phase lutéale",
+            "Chute des hormones à la régression du corps jaune",
+            "Effet thermogène de la progestérone : élévation de la température du corps après l'ovulation, indicateur d'ovulation"
+          ],
+          "hors_perimetre": [
+            "Le contrôle de l'ovaire par l'hypophyse (séance 2.5)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Quelle structure ovarienne sécrète la progestérone ?",
+              "reponse_attendue": "Le corps jaune (ses cellules lutéiniques)."
+            },
+            {
+              "question": "Qu'est-ce qui déclenche les règles ?",
+              "reponse_attendue": "La chute du taux des œstrogènes et de la progestérone, suite à la régression du corps jaune."
+            }
+          ]
+        },
+        {
+          "id": "2.5",
+          "titre": "Le contrôle du cycle ovarien par l'hypophyse et l'hypothalamus",
+          "idee_centrale": "L'hypophyse et l'hypothalamus commandent l'ovaire grâce à la GnRH, la FSH et la LH",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              39,
+              41
+            ],
+            [
+              48,
+              49
+            ]
+          ],
+          "objectifs": [
+            "Montrer que le complexe hypothalamo-hypophysaire contrôle l'ovaire",
+            "Connaître les rôles de la FSH, de la LH et de la GnRH chez la femme"
+          ],
+          "a_couvrir": [
+            "Observations cliniques : lésion de l'hypophyse ou de l'hypothalamus, arrêt du cycle sexuel",
+            "Expériences chez la ratte : hypophysectomie, injection d'extraits hypophysaires, destruction d'une zone de l'hypothalamus",
+            "FSH : stimule le développement des follicules en phase folliculaire et leur sécrétion d'œstradiol",
+            "LH : déclenche l'ovulation, transforme le follicule rompu en corps jaune, stimule la sécrétion d'œstradiol et de progestérone par le corps jaune",
+            "GnRH : neurohormone hypothalamique ; sécrétion pulsatile, un pic toutes les 90 minutes, avec une fréquence qui augmente à l'ovulation",
+            "Lecture des courbes de FSH et de LH au cours du cycle (pics avant l'ovulation)"
+          ],
+          "hors_perimetre": [
+            "Les rétrocontrôles exercés par l'ovaire (séance 2.6)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Quelle hormone hypophysaire déclenche l'ovulation ?",
+              "reponse_attendue": "La LH (grâce à son pic avant l'ovulation)."
+            },
+            {
+              "question": "Quel est le rôle de la FSH pendant la phase folliculaire ?",
+              "reponse_attendue": "Elle stimule le développement des follicules et leur sécrétion d'œstradiol."
+            }
+          ]
+        },
+        {
+          "id": "2.6",
+          "titre": "Les rétrocontrôles ovariens et le schéma de synthèse",
+          "idee_centrale": "L'ovaire agit en retour sur l'hypophyse : rétrocontrôle négatif et positif, et schéma de synthèse",
+          "duree_min": 25,
+          "type": "cours",
+          "pages": [
+            [
+              41,
+              43
+            ],
+            [
+              49,
+              50
+            ]
+          ],
+          "objectifs": [
+            "Distinguer rétrocontrôle négatif et positif",
+            "Situer les trois rétrocontrôles au cours du cycle",
+            "Construire le schéma de synthèse de la régulation du cycle sexuel"
+          ],
+          "a_couvrir": [
+            "Femme ménopausée ou ovariectomisée : LH élevée et continue, donc l'ovaire exerce un rétrocontrôle sur l'axe hypothalamo-hypophysaire",
+            "Définitions : rétrocontrôle négatif (taux élevé d'une hormone qui diminue l'activité hormonale d'une autre glande) et positif (taux élevé qui l'augmente)",
+            "Début de cycle (jusqu'au 10e jour) : œstradiol faible, rétrocontrôle négatif sur FSH et LH",
+            "Juste avant l'ovulation : œstradiol fort, rétrocontrôle positif, pic de FSH et de LH, ovulation",
+            "Phase lutéale : œstrogènes et progestérone, rétrocontrôle négatif",
+            "Fin de cycle : chute des hormones ovariennes, levée du rétrocontrôle négatif, reprise de la sécrétion hypophysaire, nouveau cycle",
+            "Schéma de synthèse du bilan (complexe hypothalamo-hypophysaire, ovaires, utérus)"
+          ],
+          "hors_perimetre": [],
+          "questions_verification": [
+            {
+              "question": "Quel type de rétrocontrôle déclenche le pic de LH avant l'ovulation ?",
+              "reponse_attendue": "Un rétrocontrôle positif exercé par un taux élevé d'œstradiol."
+            },
+            {
+              "question": "Pourquoi le taux de LH est-il élevé chez une femme ménopausée ?",
+              "reponse_attendue": "Les ovaires ne produisent plus d'hormones, donc il n'y a plus de rétrocontrôle négatif et la sécrétion de LH reste élevée et continue."
+            }
+          ]
+        },
+        {
+          "id": "2.7",
+          "titre": "Évaluation du chapitre 2",
+          "idee_centrale": "Vérifier que tu maîtrises tout le chapitre 2, comme à l'examen",
+          "duree_min": 25,
+          "type": "evaluation",
+          "pages": [
+            [
+              44,
+              56
+            ]
+          ],
+          "objectifs": [
+            "Réviser l'ensemble du chapitre 2",
+            "S'entraîner à analyser des courbes et à justifier comme au bac"
+          ],
+          "a_couvrir": [
+            "Révision globale : appareil génital féminin, gamète femelle, follicules, ovogenèse, cycles ovarien et utérin, hormones ovariennes, contrôle hypothalamo-hypophysaire, rétrocontrôles",
+            "QCM 1 : utérus, œstrogènes, follicules, hormones ovariennes, gamètes, ovulation, menstruation, gonadotrophines",
+            "Exercice 2 : sécrétion pulsatile des hormones hypophysaires (testostérone, progestérone, LH)",
+            "Exercice 3 (avec corrigé du manuel) : analyse de courbes de LH, FSH, œstradiol et progestérone et rétroactions",
+            "Exercice 4 (avec corrigé du manuel) : œstrogènes à faible et forte dose, déterminisme de l'ovulation",
+            "Exercice 5 : ovariectomie chez le macaque, implant d'œstradiol et mode d'action de l'œstradiol sur la LH"
+          ],
+          "hors_perimetre": [
+            "Tout ce qui concerne l'homme (chapitre 1) et la procréation (chapitre 3)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Compare l'ovocyte II et le spermatozoïde.",
+              "reponse_attendue": "Point commun : haploïdes (n = 23). Différences : l'ovocyte est gros, immobile, riche en réserves, avec zone pellucide et corona radiata ; le spermatozoïde est petit, mobile, sans réserves."
+            },
+            {
+              "question": "Cite les stades du follicule jusqu'à l'ovulation.",
+              "reponse_attendue": "Primordial, primaire, secondaire, tertiaire (cavitaire), mûr (de De Graaf)."
+            },
+            {
+              "question": "Compare l'ovogenèse et la spermatogenèse.",
+              "reponse_attendue": "Ovogenèse : commence avant la naissance, deux blocages de la méiose, un seul gamète fonctionnel, pas de différenciation. Spermatogenèse : à partir de la puberté, quatre spermatozoïdes par spermatocyte I."
+            },
+            {
+              "question": "Décris les phases du cycle ovarien et du cycle utérin et montre leur synchronisation.",
+              "reponse_attendue": "Phase folliculaire / ovulation au 14e jour / phase lutéale ; utérus : menstruation, phase postmenstruelle, phase prémenstruelle ; préparation de la nidation."
+            },
+            {
+              "question": "Quelle est l'origine et le rôle de l'œstradiol et de la progestérone ?",
+              "reponse_attendue": "Œstradiol : thèque interne, granulosa puis corps jaune, épaissit la muqueuse. Progestérone : corps jaune, prépare la nidation et a un effet thermogène."
+            },
+            {
+              "question": "Quels sont les rôles de la FSH, de la LH et de la GnRH chez la femme ?",
+              "reponse_attendue": "FSH : croissance des follicules. LH : ovulation, formation du corps jaune. GnRH : neurohormone hypothalamique, sécrétion pulsatile."
+            },
+            {
+              "question": "Explique le pic de LH avant l'ovulation.",
+              "reponse_attendue": "Un taux élevé d'œstradiol exerce un rétrocontrôle positif sur l'axe hypothalamo-hypophysaire."
+            },
+            {
+              "question": "Pourquoi les règles apparaissent-elles et comment un nouveau cycle recommence-t-il ?",
+              "reponse_attendue": "Chute des hormones ovariennes après régression du corps jaune, donc menstruation ; levée du rétrocontrôle négatif, reprise de FSH et LH."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "theme": "Reproduction humaine et santé",
+      "titre": "La procréation",
+      "pages": [
+        57,
+        80
+      ],
+      "seances": [
+        {
+          "id": "3.1",
+          "titre": "Les conditions de la fécondation",
+          "idee_centrale": "Pour qu'il y ait fécondation, il faut un sperme fécondant, le bon moment du cycle et des voies génitales saines",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              60,
+              61
+            ],
+            [
+              73,
+              73
+            ]
+          ],
+          "objectifs": [
+            "Citer les conditions nécessaires à la fécondation",
+            "Expliquer pourquoi la fécondation n'est possible qu'à un moment précis du cycle"
+          ],
+          "a_couvrir": [
+            "Le sperme normal : volume 3 à 4 ml, pH alcalin, viscosité qui facilite la mobilité, plus de 60 millions de spermatozoïdes par ml ; tératospermie (plus de 40 % de formes atypiques) qui diminue la fécondité",
+            "Les spermatozoïdes capacités : protéines membranaires acquises dans l'épididyme, antigène masqué par un facteur de décapacitation dans l'urètre, décroché dans la glaire cervicale filante",
+            "La période de fécondité : du 12e au 17e jour du cycle ; ovulation 14 jours avant la menstruation ; vie de l'ovocyte 2 jours et des spermatozoïdes 3 jours ; glaire cervicale perméable seulement autour de l'ovulation",
+            "Des voies génitales féminines saines et perméables ; des sécrétions vaginales pas trop acides"
+          ],
+          "hors_perimetre": [
+            "Le déroulement de la fécondation (séance 3.2)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Pourquoi la fécondation n'est-elle possible que du 12e au 17e jour du cycle ?",
+              "reponse_attendue": "À cause de la date de l'ovulation, de la courte durée de vie des gamètes (2 jours pour l'ovocyte, 3 pour les spermatozoïdes) et de la glaire cervicale qui n'est franchissable que autour de l'ovulation."
+            },
+            {
+              "question": "Qu'est-ce qu'un spermatozoïde capacité ?",
+              "reponse_attendue": "Un spermatozoïde qui a acquis son pouvoir fécondant : son antigène membranaire, masqué dans le sperme par un facteur de décapacitation, est libéré en traversant la glaire cervicale."
+            }
+          ]
+        },
+        {
+          "id": "3.2",
+          "titre": "Les étapes de la fécondation",
+          "idee_centrale": "De la rencontre des gamètes à la fusion des deux noyaux : un seul spermatozoïde féconde l'ovocyte",
+          "duree_min": 25,
+          "type": "cours",
+          "pages": [
+            [
+              61,
+              62
+            ],
+            [
+              74,
+              74
+            ]
+          ],
+          "objectifs": [
+            "Décrire la rencontre des gamètes et la pénétration du spermatozoïde",
+            "Expliquer comment la monospermie est assurée",
+            "Décrire les transformations nucléaires jusqu'à la caryogamie"
+          ],
+          "a_couvrir": [
+            "Lieu : le tiers supérieur de la trompe de Fallope",
+            "Rencontre des gamètes : descente de l'ovocyte (contractions utérines, courant liquidien), remontée des spermatozoïdes à contre-courant, piégeage entre les cellules de la corona radiata",
+            "Pénétration : reconnaissance entre les gamètes (antigène membranaire et récepteurs de la zone pellucide), libération des enzymes de l'acrosome qui liquéfient la zone pellucide, fusion des membranes",
+            "Transformations cytologiques : granules corticaux, zone pellucide imperméable donc monospermie, synthèse de protéines",
+            "Transformations nucléaires : fin de la méiose et 2e globule polaire, réplication de l'ADN, pronucléi, aster, rapprochement puis fusion des pronucléi (caryogamie)"
+          ],
+          "hors_perimetre": [
+            "Le développement de l'œuf après la fécondation (séance 3.3)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Comment la monospermie est-elle assurée ?",
+              "reponse_attendue": "Les granules corticaux libèrent des enzymes qui hydrolysent les récepteurs de la zone pellucide ; elle devient imperméable aux autres spermatozoïdes."
+            },
+            {
+              "question": "Qu'est-ce que la caryogamie ?",
+              "reponse_attendue": "La fusion des deux pronucléi, mâle et femelle, qui donne l'œuf à 46 chromosomes."
+            }
+          ]
+        },
+        {
+          "id": "3.3",
+          "titre": "De l'œuf à la nidation",
+          "idee_centrale": "L'œuf se divise en descendant vers l'utérus puis s'implante dans la muqueuse utérine",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              63,
+              65
+            ],
+            [
+              74,
+              74
+            ]
+          ],
+          "objectifs": [
+            "Décrire la première division de l'œuf et la segmentation",
+            "Définir la nidation et dire quand elle a lieu"
+          ],
+          "a_couvrir": [
+            "Première division de l'œuf : noyau à 46 chromosomes déjà dupliqués, première mitose qui donne deux cellules",
+            "Descente et segmentation : en 4 jours, 64 cellules (stade morula), nutrition par les sécrétions de la trompe et de la muqueuse utérine",
+            "Vers le 7e jour : cellules périphériques différenciées en trophoblaste, enzymes qui creusent la muqueuse, implantation dans l'endomètre : la nidation",
+            "Le placenta se forme à partir des liens entre l'embryon et le corps maternel (son rôle est vu en séance 3.4)"
+          ],
+          "hors_perimetre": [
+            "Les rôles du placenta (séance 3.4)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Que se passe-t-il vers le 7e jour après la fécondation ?",
+              "reponse_attendue": "Le trophoblaste se forme et sécrète des enzymes qui creusent la muqueuse utérine, ce qui permet la nidation."
+            },
+            {
+              "question": "Combien de cellules compte l'embryon au stade morula, et au bout de combien de temps ?",
+              "reponse_attendue": "Environ 64 cellules, en 4 jours."
+            }
+          ]
+        },
+        {
+          "id": "3.4",
+          "titre": "Le placenta",
+          "idee_centrale": "Le placenta nourrit, protège et envoie des hormones pour maintenir la grossesse",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              65,
+              65
+            ],
+            [
+              75,
+              75
+            ]
+          ],
+          "objectifs": [
+            "Décrire les trois rôles du placenta",
+            "Expliquer le rôle de la HCG"
+          ],
+          "a_couvrir": [
+            "Rôle trophique : nutriments et oxygène vers le fœtus par le cordon ombilical (2 artères et 1 veine) ; déchets (CO2, urée) en sens inverse",
+            "Rôle protecteur : passage d'anticorps maternels (immunité des premiers mois) ; il s'oppose au passage de certaines substances toxiques, microbes, ions métalliques et de la plupart des médicaments",
+            "Rôle endocrinien : la HCG, sécrétée par le trophoblaste, a une action voisine de la LH et empêche la régression du corps jaune ; à partir de la 11e semaine, le placenta produit seul œstrogènes et progestérone"
+          ],
+          "hors_perimetre": [
+            "La contraception (séance 3.5)",
+            "Les dangers pour le fœtus (séances 3.7 et 3.8)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Quel est le rôle de la HCG ?",
+              "reponse_attendue": "Elle empêche la régression du corps jaune, qui continue à produire œstrogènes et progestérone indispensables à la grossesse."
+            },
+            {
+              "question": "Cite un rôle protecteur du placenta.",
+              "reponse_attendue": "Il laisse passer les anticorps maternels et s'oppose au passage de certains toxiques et microbes."
+            }
+          ]
+        },
+        {
+          "id": "3.5",
+          "titre": "La contraception hormonale : la pilule",
+          "idee_centrale": "La pilule contient des hormones de synthèse qui bloquent l'ovulation et empêchent la nidation",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              65,
+              66
+            ],
+            [
+              75,
+              75
+            ]
+          ],
+          "objectifs": [
+            "Définir la contraception",
+            "Donner la composition de la pilule combinée",
+            "Expliquer son mode d'action à deux niveaux"
+          ],
+          "a_couvrir": [
+            "Définition : infécondité volontaire et temporaire pour espacer ou éviter les naissances",
+            "Composition : plaquettes de 21 ou 22 comprimés d'œstrogènes et de progestatifs de synthèse ; un comprimé par jour dès le 1er jour du cycle ; arrêt de 6 à 7 jours avec hémorragie de privation",
+            "Action sur le complexe hypothalamo-hypophysaire : rétrocontrôle négatif, baisse de FSH et LH, arrêt de la croissance folliculaire, blocage de l'ovulation",
+            "Action sur l'utérus : effet anti-nidatoire, muqueuse impropre à la nidation"
+          ],
+          "hors_perimetre": [
+            "La PMA (séance 3.6)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Pourquoi la pilule bloque-t-elle l'ovulation ?",
+              "reponse_attendue": "Les œstro-progestatifs de synthèse exercent un rétrocontrôle négatif : FSH et LH baissent, les follicules ne se développent plus et l'ovulation n'a pas lieu."
+            },
+            {
+              "question": "À quoi correspond l'arrêt de 6 à 7 jours après chaque plaquette ?",
+              "reponse_attendue": "Il provoque une hémorragie de privation semblable aux règles."
+            }
+          ]
+        },
+        {
+          "id": "3.6",
+          "titre": "Stérilité et procréation médicalement assistée",
+          "idee_centrale": "Quand la procréation naturelle est impossible, la FIVETE reproduit la fécondation au laboratoire",
+          "duree_min": 25,
+          "type": "cours",
+          "pages": [
+            [
+              66,
+              68
+            ],
+            [
+              76,
+              76
+            ]
+          ],
+          "objectifs": [
+            "Citer des causes de stérilité",
+            "Décrire les étapes de la FIVETE"
+          ],
+          "a_couvrir": [
+            "Principe de la FIVETE : fécondation in vitro puis transfert de l'embryon dans l'utérus",
+            "Indications : obstruction des trompes, oligospermie, stérilité immunologique (anticorps anti-spermatozoïdes)",
+            "Étapes : induction de l'ovulation (analogues de FSH ou de GnRH), prélèvement des ovocytes par ponction des follicules, traitement du sperme (capacitation et sélection), mise en contact des gamètes en milieu de culture à 37 °C, culture 48 heures, sélection des embryons à 2 ou 4 cellules, transfert avec un cathéter",
+            "Pour en savoir plus (bref) : insémination artificielle intra-utérine et ISIC"
+          ],
+          "hors_perimetre": [
+            "La contraception (séance 3.5)",
+            "L'hygiène de la grossesse (séances 3.7 et 3.8)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Pourquoi induit-on l'ovulation chez la patiente avant une FIVETE ?",
+              "reponse_attendue": "Pour obtenir un grand nombre d'ovocytes grâce à des substances analogues à la FSH ou à la GnRH."
+            },
+            {
+              "question": "Cite deux cas où la FIVETE est indiquée.",
+              "reponse_attendue": "Obstruction des trompes, oligospermie, ou stérilité immunologique."
+            }
+          ]
+        },
+        {
+          "id": "3.7",
+          "titre": "Hygiène de la grossesse (1) : tabac, alcool et drogues",
+          "idee_centrale": "Le placenta ne protège pas de tout : tabac, alcool et drogues menacent le fœtus",
+          "duree_min": 25,
+          "type": "cours",
+          "pages": [
+            [
+              68,
+              71
+            ],
+            [
+              76,
+              77
+            ]
+          ],
+          "objectifs": [
+            "Expliquer pourquoi le placenta est perméable à des substances toxiques",
+            "Citer les effets du tabac, de l'alcool et des drogues sur la grossesse et le nouveau-né"
+          ],
+          "a_couvrir": [
+            "Perméabilité du placenta : tabac, drogues, alcool, polluants chimiques, médicaments tératogènes, microbes",
+            "Tabagisme : rupture prématurée des membranes, retard de croissance, hypotrophie (poids diminué de 350 à 500 g), risque tératogène, mortalité in utero, accouchements prématurés",
+            "Alcoolisme : syndrome d'alcoolisation fœtale (retard de croissance, dysmorphie crânio-faciale, malformations cardiaques, cérébrales et urogénitales, troubles du comportement, retard mental)",
+            "Autres drogues : avortements spontanés, accouchements prématurés, décollement placentaire, dépendance du fœtus et syndrome de sevrage du nouveau-né (agitation, cyanose, apnées, convulsions, malformations)"
+          ],
+          "hors_perimetre": [
+            "Infections, pollution et prévention (séance 3.8)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Pourquoi dit-on que le placenta n'est pas une barrière totale ?",
+              "reponse_attendue": "Il est perméable à de nombreuses substances toxiques (tabac, alcool, drogues, polluants) et à certains microbes."
+            },
+            {
+              "question": "Cite deux conséquences du tabagisme pendant la grossesse.",
+              "reponse_attendue": "Par exemple : retard de croissance intra-utérin, poids de naissance diminué, accouchement prématuré, risque de malformations."
+            }
+          ]
+        },
+        {
+          "id": "3.8",
+          "titre": "Hygiène de la grossesse (2) : infections, pollution et prévention",
+          "idee_centrale": "On peut protéger la grossesse : vaccins, soins avant la grossesse et bonnes habitudes",
+          "duree_min": 20,
+          "type": "cours",
+          "pages": [
+            [
+              71,
+              72
+            ],
+            [
+              77,
+              77
+            ]
+          ],
+          "objectifs": [
+            "Citer les risques infectieux et la pollution",
+            "Connaître les mesures de prévention avant le mariage, avant et pendant la grossesse"
+          ],
+          "a_couvrir": [
+            "Atteintes virales, bactériennes et parasitaires : maladies congénitales",
+            "Rejets polluants : saturnisme, benzolisme, hydrargyrisme",
+            "Avant le mariage : vaccination des adolescentes contre la rubéole, certificat médical prénuptial",
+            "Avant la grossesse : soigner la mère, grossesse déconseillée en cas de VIH ou de dépendance à une drogue, vaccination, arrêt du tabac et de l'alcool",
+            "Pendant la grossesse : viandes bien cuites, éviter les contacts avec les hôtes intermédiaires de parasites, surveiller les infections, contrôles médicaux réguliers"
+          ],
+          "hors_perimetre": [
+            "Les effets du tabac, de l'alcool et des drogues (séance 3.7)"
+          ],
+          "questions_verification": [
+            {
+              "question": "Pourquoi vaccine-t-on les adolescentes contre la rubéole ?",
+              "reponse_attendue": "Pour éviter qu'un virus franchisse le placenta pendant une grossesse et provoque des malformations chez le fœtus."
+            },
+            {
+              "question": "Cite deux mesures à prendre pendant la grossesse.",
+              "reponse_attendue": "Par exemple : ne pas manger de viande mal cuite, éviter le contact avec les chats, surveiller les infections, faire les contrôles médicaux réguliers."
+            }
+          ]
+        },
+        {
+          "id": "3.9",
+          "titre": "Évaluation du chapitre 3",
+          "idee_centrale": "Vérifier que tu maîtrises tout le chapitre 3, comme à l'examen",
+          "duree_min": 25,
+          "type": "evaluation",
+          "pages": [
+            [
+              73,
+              80
+            ]
+          ],
+          "objectifs": [
+            "Réviser l'ensemble du chapitre 3",
+            "S'entraîner à répondre aux questions de type bac"
+          ],
+          "a_couvrir": [
+            "Révision globale : conditions et étapes de la fécondation, segmentation et nidation, placenta, pilule, FIVETE, hygiène de la procréation, et les exercices du manuel (pages 78 à 80)"
+          ],
+          "hors_perimetre": [
+            "Les chapitres 1 et 2, sauf comme rappel"
+          ],
+          "questions_verification": [
+            {
+              "question": "Quelles sont les conditions de la fécondation ?",
+              "reponse_attendue": "Sperme fécondant (spermatozoïdes capacités, numération suffisante), rapport au bon moment (12e au 17e jour), voies génitales saines."
+            },
+            {
+              "question": "Décris les étapes de la fécondation et explique la monospermie.",
+              "reponse_attendue": "Rencontre des gamètes, pénétration, réaction corticale (zone pellucide imperméable), fin de la méiose, pronucléi, caryogamie."
+            },
+            {
+              "question": "Décris le devenir de l'œuf jusqu'à la nidation.",
+              "reponse_attendue": "Segmentation, morula à 4 jours, trophoblaste vers le 7e jour, implantation dans l'endomètre."
+            },
+            {
+              "question": "Quels sont les rôles du placenta ?",
+              "reponse_attendue": "Trophique, protecteur et endocrinien (HCG, puis œstrogènes et progestérone dès la 11e semaine)."
+            },
+            {
+              "question": "Explique le mode d'action de la pilule combinée.",
+              "reponse_attendue": "Rétrocontrôle négatif (FSH et LH baissent, pas d'ovulation) et action anti-nidatoire sur l'utérus."
+            },
+            {
+              "question": "Décris les principales étapes de la FIVETE et ses indications.",
+              "reponse_attendue": "Induction de l'ovulation, ponction, traitement du sperme, fécondation in vitro, culture 48 h, transfert ; indiquée en cas d'obstruction des trompes, d'oligospermie, de stérilité immunologique."
+            },
+            {
+              "question": "Quels sont les effets du tabac et de l'alcool sur le fœtus ?",
+              "reponse_attendue": "Tabac : retard de croissance, prématurité, malformations. Alcool : syndrome d'alcoolisation fœtale."
+            },
+            {
+              "question": "Quelles mesures d'hygiène faut-il prendre avant et pendant la grossesse ?",
+              "reponse_attendue": "Vaccins, certificat prénuptial, soins de la mère, arrêt du tabac et de l'alcool, viandes bien cuites, contrôles médicaux."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

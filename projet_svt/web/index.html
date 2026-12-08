@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEARNOVA — Cours avec avatar</title>
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#172033;--mut:#718096;--pri:#4f46e5;--pri2:#7c3aed;--ok:#16a34a;--warn:#f59e0b;--bad:#dc2626;--line:#dde5ef;--board:#17352f;--board-line:#d6e2dc}
+@media (prefers-color-scheme:dark){:root{--bg:#10131d;--card:#171b29;--ink:#f3f5ff;--mut:#a5aec5;--line:#30384d}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top right,#dde7ff 0,transparent 24rem),var(--bg);color:var(--ink)}
+header{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,4vw,44px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(22,33,62,.04)}
+header h1{font-size:21px;margin:0;color:var(--pri)}header select{margin-left:auto;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:52vw;font-weight:600}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.55fr);align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}.avatar-column{min-height:280px!important}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 16px 45px rgba(42,55,92,.08)}
+.stage{display:flex;flex-direction:column;gap:12px;min-height:500px}
+.classroom{display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:500px auto;min-height:500px}
+.lesson-board{grid-row:1 / span 2;min-height:500px;max-height:500px;padding:20px 22px 16px;border:10px solid #a76d3f;border-radius:10px;background:linear-gradient(145deg,#1c4037,var(--board));color:#fff;box-shadow:0 14px 30px rgba(22,45,39,.24),inset 0 0 24px rgba(0,0,0,.18)}
+.lesson-board:before{content:"COURS DE SVT";display:block;width:max-content;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid rgba(255,255,255,.28);font-size:12px;font-weight:800;letter-spacing:.16em;color:#dff8e7}
+.bubble{position:relative;flex:1;display:flex;align-items:flex-start;overflow:auto;margin:0;padding:12px 4px;border:0;border-radius:0;background:transparent;color:#f5fbf8;font-family:Georgia,"Times New Roman",serif;font-size:clamp(16px,1.35vw,20px);line-height:1.42;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+.bubble mark{background:#fde68a;color:#000;border-radius:4px;padding:2px 4px}
+.avatar-column{grid-column:2;grid-row:1;display:flex;align-items:flex-end;justify-content:center;height:500px;min-height:500px;border-radius:18px;background:linear-gradient(180deg,#f5f7ff,var(--card));border:1px solid var(--line);overflow:hidden}
+.avatar-column:after{content:"";position:absolute}.teacher-wrap{display:flex;justify-content:center;align-items:flex-end;width:100%;height:100%;padding:10px 10px 0;background:radial-gradient(circle at 50% 25%,#fff 0,#edf1ff 55%,#dde5fb 56%,#eef2fc 100%)}
+#avatar{width:min(250px,92%);height:500px;filter:drop-shadow(0 12px 12px rgba(39,50,92,.16))}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:0;width:100%}
+.controls button{margin-top:0}.lesson-board .controls{margin-top:10px}
+button{cursor:pointer;border:0;border-radius:11px;padding:11px 14px;font-size:14px;font-weight:700;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;box-shadow:0 8px 18px rgba(79,70,229,.18);transition:.18s transform,.18s box-shadow}button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 10px 22px rgba(79,70,229,.24)}
+button.sec{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none}button.bad{background:var(--bad);box-shadow:0 8px 18px rgba(220,38,38,.16)}button:disabled{opacity:.5;cursor:not-allowed}
+.lesson-board button.sec{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.22)}
+.progress-area{grid-column:2;grid-row:2}.prog{height:9px;background:var(--line);border-radius:999px;overflow:hidden;width:100%;margin-top:0}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),#22c55e);transition:width .35s}
+.cam{position:relative}video{width:100%;border-radius:16px;transform:scaleX(-1);background:#090d18;aspect-ratio:4/3;object-fit:cover}
+.badge{position:absolute;left:10px;bottom:10px;padding:7px 12px;border-radius:999px;font-weight:800;font-size:12px;color:#fff;background:#64748b;box-shadow:0 6px 14px rgba(15,23,42,.18)}
+.badge.ok{background:var(--ok)}.badge.mid{background:var(--warn)}.badge.bad{background:var(--bad)}
+.meter{height:10px;border-radius:6px;background:linear-gradient(90deg,#16a34a,#f59e0b,#dc2626);position:relative;margin:12px 0 5px}.meter b{position:absolute;top:-4px;width:4px;height:18px;background:var(--ink);border-radius:2px;left:0;transition:left .15s}
+.small{font-size:12px;color:var(--mut)}h3{margin:0 0 10px;font-size:15px}#bars{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}#bars span{width:28px;height:28px;border-radius:8px;background:var(--line);font-size:11px;display:grid;place-items:center;color:#fff;font-weight:800}
+#chat{display:flex;gap:8px;margin-top:12px}#chat input{flex:1;min-width:0;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.banner{display:none;margin-top:10px;padding:10px;border-radius:10px;background:#fef3c7;color:#78350f;font-size:14px}
+#eyeL,#eyeR{transform-box:fill-box;transform-origin:center}
+@media(max-width:760px){header{align-items:flex-start}header select{max-width:45vw}.classroom{grid-template-columns:1fr;grid-template-rows:auto 300px auto}.lesson-board{grid-column:1;grid-row:1;min-height:380px}.progress-area{grid-column:1;grid-row:3}}
+/* Affichage compact et compatible avec les écrans ordinaires */
+main{grid-template-columns:minmax(0,1.45fr) minmax(280px,.55fr);align-items:start}
+.stage{min-height:500px}
+.classroom{grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:500px auto;min-height:500px}
+.lesson-board{min-height:500px;max-height:500px;padding:20px 22px 16px}
+.lesson-board:before{margin-bottom:10px;padding-bottom:6px}
+.avatar-column{min-height:300px;height:300px}
+.teacher-wrap{min-height:300px}
+#avatar{height:290px}
+.bubble{max-height:290px;font-size:16px;line-height:1.42}
+.lesson-board .controls{gap:6px;margin-top:10px}
+.lesson-board .controls button{padding:9px 10px;font-size:12px}
+.lesson-board #chat{margin-top:8px}
+.lesson-board #chat input{padding:9px}
+@media(max-width:1100px){main{grid-template-columns:minmax(0,1fr) 280px;padding:14px}.classroom{grid-template-columns:minmax(0,1fr) 220px}.lesson-board{padding:18px}.avatar-column,#avatar{height:300px;min-height:300px}.teacher-wrap{min-height:300px}.bubble{font-size:17px}}
+@media(max-width:900px){main{grid-template-columns:1fr}.card.stage{min-height:auto}.classroom{grid-template-columns:minmax(0,1fr) 220px;min-height:520px}.lesson-board{min-height:520px;max-height:520px}.camera-card,main>aside{width:100%}}
+@media(max-width:680px){header{flex-wrap:wrap}header select{width:100%;max-width:none;margin-left:0}.classroom{grid-template-columns:1fr;grid-template-rows:480px 280px}.lesson-board{grid-column:1;grid-row:1;min-height:480px;max-height:480px}.avatar-column{grid-column:1;grid-row:2;min-height:280px;height:280px}.teacher-wrap{min-height:280px}#avatar{height:280px}.bubble{font-size:16px}.lesson-board .controls button{flex:1}.lesson-board #chat{flex-wrap:wrap}.lesson-board #chat input{width:100%}}
+/* Personnage aligné sur toute la hauteur du tableau */
+.classroom{grid-template-rows:500px auto}
+.avatar-column{grid-row:1 / span 2;height:500px;min-height:500px}
+.teacher-wrap{height:500px;min-height:500px}
+#avatar{width:min(250px,92%);height:500px}
+@media(max-width:1100px){.classroom{grid-template-rows:500px auto}.avatar-column,.teacher-wrap{height:500px;min-height:500px}#avatar{height:500px}}
+@media(max-width:900px){.classroom{grid-template-rows:500px 500px}.avatar-column{grid-row:2;height:500px;min-height:500px}.teacher-wrap{height:500px;min-height:500px}#avatar{height:500px}}
+@media(max-width:680px){.classroom{grid-template-rows:480px 480px}.avatar-column{height:480px;min-height:480px}.teacher-wrap{height:480px;min-height:480px}#avatar{height:480px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎓 LEARNOVA</h1>
+  <span class="small" id="courseRole">Professeur virtuel </span>
+  <select id="matiereSelect" aria-label="Choisir la matière">
+    <option value="svt" selected>SVT</option>
+    <option value="python">Python</option>
+  </select>
+  <select id="sel" aria-label="Choisir la séance"></select>
+</header>
+<main>
+ <section class="card stage">
+  <div class="classroom">
+   <div class="lesson-board">
+    <div class="bubble" id="bubble">Choisis une séance puis clique sur « ▶ Démarrer le cours ».</div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="controls">
+     <button id="start">▶ Démarrer le cours</button>
+     <button class="sec" id="pause" disabled>⏸ Pause</button>
+     <button class="sec" id="next" disabled>⏭ Suivant</button>
+     <button class="bad" id="nc" disabled>😕 Je n'ai pas compris</button>
+     <label class="small" style="margin-left:auto;align-self:center">Vitesse <input id="rate" type="range" min="0.7" max="1.3" step="0.05" value="0.95"> <output id="rateValue">0.95×</output></label>
+    </div>
+    <div class="banner" id="banner"></div>
+    <form id="chat" onsubmit="return false"><input id="q" placeholder="Pose une question au professeur…"><button id="ask">Envoyer</button></form>
+   </div>
+
+   <div class="avatar-column">
+    <div class="teacher-wrap">
+     <svg id="avatar" viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg" aria-label="Professeur virtuel">
+      <g id="body">
+       <path d="M40 380 Q40 290 110 275 L190 275 Q260 290 260 380Z" fill="#4f46e5"/><path d="M125 275 L150 320 L175 275Z" fill="#fff"/><rect x="133" y="240" width="34" height="40" fill="#e8b48f"/>
+      </g>
+      <g id="head">
+       <path d="M78 170 Q70 60 150 55 Q230 60 222 170 Q222 120 150 110 Q78 120 78 170Z" fill="#2b2118"/><ellipse cx="150" cy="170" rx="68" ry="78" fill="#f1c4a0"/><path d="M82 150 Q90 80 150 78 Q210 80 218 150 Q200 105 150 105 Q100 105 82 150Z" fill="#2b2118"/><ellipse cx="82" cy="175" rx="9" ry="16" fill="#e8b48f"/><ellipse cx="218" cy="175" rx="9" ry="16" fill="#e8b48f"/>
+       <g id="browL"><path d="M104 138 Q122 128 140 138" stroke="#2b2118" stroke-width="6" fill="none" stroke-linecap="round"/></g><g id="browR"><path d="M160 138 Q178 128 196 138" stroke="#2b2118" stroke-width="6" fill="none" stroke-linecap="round"/></g>
+       <g id="eyeL"><ellipse cx="122" cy="164" rx="12" ry="9" fill="#fff"/><circle id="pupL" cx="122" cy="165" r="5.5" fill="#2b2118"/></g><g id="eyeR"><ellipse cx="178" cy="164" rx="12" ry="9" fill="#fff"/><circle id="pupR" cx="178" cy="165" r="5.5" fill="#2b2118"/></g>
+       <g fill="none" stroke="#1d2540" stroke-width="3"><rect x="102" y="150" width="40" height="30" rx="10"/><rect x="158" y="150" width="40" height="30" rx="10"/><path d="M142 164 Q150 158 158 164"/></g>
+       <path d="M150 170 Q144 195 154 198" stroke="#d49b78" stroke-width="3" fill="none" stroke-linecap="round"/><path id="mouth" d="M120 214 Q150 228 180 214 Q150 228 120 214Z" fill="#7a1f2b" stroke="#7a1f2b" stroke-width="3" stroke-linejoin="round"/><ellipse cx="108" cy="198" rx="10" ry="6" fill="#f08a8a" opacity=".35"/><ellipse cx="192" cy="198" rx="10" ry="6" fill="#f08a8a" opacity=".35"/>
+      </g>
+     </svg>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <aside class="card">
+  <h3>📷 Détection de compréhension</h3>
+  <div class="cam"><video id="cam" autoplay muted playsinline></video><div class="badge" id="badge">Caméra éteinte</div></div>
+  <div class="controls"><button class="sec" id="camBtn">Activer la caméra</button></div>
+  <div class="meter"><b id="needle"></b></div>
+  <div class="small" style="display:flex;justify-content:space-between"><span>Compris</span><span>Confus</span></div>
+  <p class="small" id="camInfo">La vidéo reste dans ton navigateur : rien n'est envoyé ni enregistré.</p>
+  <label class="small">Sensibilité <input id="sens" type="range" min="0.15" max="0.6" step="0.01" value="0.3"></label>
+  <h3 style="margin-top:14px">Résumé par segment</h3><div id="bars"></div>
+  <p class="small">🟩 compris · 🟧 hésitation · 🟥 confus</p>
+ </aside>
+</main>
+
+<script type="module">
+// ============ CONFIG ============
+const API = location.pathname.startsWith('/app') ? '' : 'http://127.0.0.1:8010';
+const DEMO = {"id": "1.1", "titre": "Découvrir l'appareil génital masculin", "idee_centrale": "Les organes de l'appareil génital de l'homme et le rôle de chacun", "type": "cours", "duree_min": 20, "segments": ["Bonjour à tous ! Bienvenue dans cette séance de SVT dédiée au baccalauréat Sciences expérimentales. Aujourd'hui, nous allons découvrir ensemble l'appareil génital masculin et le rôle de chacun de ses organes. C'est une notion fondamentale pour comprendre la fonction reproductrice humaine et aborder sereinement les exercices de génétique et de reproduction au bac.", "Commençons par le début : la puberté. Elle se déclenche chez le garçon vers 12-13 ans et marque le moment où l'appareil génital entre en activité. C'est là que le corps de l'enfant se transforme pour acquérir la fonction de reproduction, avec une poussée de croissance, le développement de la musculature et l'apparition des caractères sexuels secondaires comme la modification de la voix ou la pilosité. À côté de cela, on distingue les caractères sexuels primaires, qui correspondent aux organes génitaux externes et aux glandes annexes. Pense à la puberté comme à un interrupteur général qui active tout le système reproducteur. Question flash : vers quel âge se déclenche généralement la puberté chez le garçon ?", "Intéressons-nous maintenant à l'organisation de l'appareil génital en le classant en grandes catégories. D'abord, les gonades : ce sont les deux testicules, qui assurent la production des spermatozoïdes et l'apparition des caractères sexuels. Ensuite, nous avons les voies génitales, qui comprennent les épididymes (lieu de transit et de maturation des spermatozoïdes), les canaux déférents qui assurent leur transit, et l'urètre qui permet leur évacuation. C'est un peu comme une usine de fabrication suivie d'un réseau de canalisations bien organisé. Question flash : quel est le rôle précis de l'épididyme ?", "Poursuivons avec les glandes annexes et l'organe de copulation. Les glandes annexes comprennent deux vésicules séminales qui sécrètent un liquide nutritif riche en fructose, une prostate qui sécrète un liquide laiteux riche en enzymes, et deux glandes de Cowper qui sécrètent un liquide diluant. L'ensemble de ces liquides, mélangés aux spermatozoïdes, forme le sperme. Enfin, le pénis est l'organe de copulation qui permet de déposer le sperme. Imagine les glandes annexes comme des cuisines qui préparent un milieu nourricier idéal pour les spermatozoïdes. Question flash : que sécrètent les vésicules séminales ?", "Pour terminer cette description anatomique, faisons un très bref rappel sur la notion d'hormone, qui sera utile pour la suite du chapitre. Une hormone est un messager chimique élaboré par des cellules spécialisées, souvent regroupées dans une glande endocrine, et transporté par le sang. Ce messager agit spécifiquement sur des cellules cibles qui possèdent des récepteurs adaptés, modifiant ainsi leur fonctionnement. C'est comparable à une lettre recommandée que seul le destinataire possédant la bonne clé (le récepteur) peut ouvrir. Question flash : par quel moyen l'hormone est-elle transportée jusqu'à ses cellules cibles ?", "Faisons à présent le bilan de ce qu'il faut absolument retenir pour l'examen. Premièrement, la puberté (vers 12-13 ans) se manifeste par l'apparition de caractères sexuels secondaires et l'activité des caractères primaires. Deuxièmement, les testicules sont les gonades qui produisent les spermatozoïdes. Troisièmement, les voies génitales (épididyme, canaux déférents, urètre) assurent le transit et l'évacuation des spermatozoïdes. Quatrièmement, les glandes annexes (vésicules séminales, prostate, glandes de Cowper) produisent les liquides qui composent le sperme avec les spermatozoïdes. Enfin, le pénis est l'organe de copulation.", "Pour vérifier que tu as bien tout assimilé, voici les deux questions de compréhension à travailler. Essaie d'y répondre par toi-même sans regarder ton cours :\n- Cite trois caractères sexuels secondaires chez le garçon.\n- Quel est le rôle de l'épididyme ?\nBon courage pour tes révisions et à très vite pour la séance 1.2 sur le testicule !"]};           // séance 1.1 embarquée (secours si l'API est éteinte)
+const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+
+const $ = id => document.getElementById(id);
+let seance=null, idx=0, playing=false, paused=false, res=[], current=null, voice=null;
+
+// ============ AVATAR ============
+const A={open:0,target:0,emo:0,t:0,blink:0,look:0};
+function drawAvatar(ts){
+  A.open += (A.target-A.open)*0.35;
+  const o=A.open, smile=speaking? 6:10;
+  $('mouth').setAttribute('d',`M122 ${214-smile/3} Q150 ${214-smile+2} 178 ${214-smile/3} Q150 ${216+o*34} 122 ${214-smile/3}Z`);
+  // clignement
+  if(ts>A.blink){A.blink=ts+2500+Math.random()*3000;A.bl=ts+120}
+  const sy = (A.bl&&ts<A.bl)?0.1:1; $('eyeL').style.transform=$('eyeR').style.transform=`scaleY(${sy})`;
+  // sourcils : emo>0 = inquiet/attentif
+  const lift=-A.emo*6, tilt=A.emo*8;
+  $('browL').setAttribute('transform',`translate(0 ${lift}) rotate(${tilt} 122 138)`);
+  $('browR').setAttribute('transform',`translate(0 ${lift}) rotate(${-tilt} 178 138)`);
+  // tête qui bouge un peu
+  const bob=Math.sin(ts/600)*(speaking?2.5:1.2), tilt2=Math.sin(ts/1300)*(speaking?1.8:.8);
+  $('head').setAttribute('transform',`translate(0 ${bob}) rotate(${tilt2} 150 250)`);
+  const lx=Math.sin(ts/2300)*2; $('pupL').setAttribute('cx',122+lx);$('pupR').setAttribute('cx',178+lx);
+  requestAnimationFrame(drawAvatar);
+}
+requestAnimationFrame(drawAvatar);
+
+// ============ VOIX (Web Speech API) ============
+let speaking=false, mouthTimer=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/fr[-_]FR/i.test(x.lang)&&/(Hortense|Denise|Google|Thomas|Paul|Julie)/i.test(x.name))||v.find(x=>x.lang.toLowerCase().startsWith('fr'))||null}
+speechSynthesis.onvoiceschanged=pickVoice; pickVoice();
+let speedChanged=false;
+$('rate').addEventListener('input',()=>{
+  $('rateValue').textContent=(+$('rate').value).toFixed(2)+'×';
+});
+$('rate').addEventListener('change',()=>{
+  $('rateValue').textContent=(+$('rate').value).toFixed(2)+'×';
+  if(speaking){
+    speedChanged=true;
+    speechSynthesis.cancel();
+  }
+});
+function speak(text,{rate=null}={}){
+  return new Promise(resolve=>{
+    function start(){
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang='fr-FR';
+      if(voice)u.voice=voice;
+      u.rate=rate??+$('rate').value;
+      u.pitch=1.05;
+
+      u.onstart=()=>{
+        speaking=true;
+        clearInterval(mouthTimer);
+        mouthTimer=setInterval(()=>{A.target=0.15+Math.random()*0.75},110);
+      };
+      u.onboundary=e=>{if(e.name==='word')A.target=0.9};
+
+      const finish=()=>{
+        clearInterval(mouthTimer);
+        speaking=false;
+        A.target=0;
+        if(speedChanged){
+          speedChanged=false;
+          start();
+        }else{
+          resolve();
+        }
+      };
+
+      u.onend=finish;
+      u.onerror=finish;
+      current=u;
+      speechSynthesis.speak(u);
+    }
+    start();
+  });
+}
+
+function say(text,options={}){
+  $('bubble').textContent=text;
+  return speak(text,options);
+}
+
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+// ============ SÉANCE ============
+async function loadCatalogue(matiere='svt'){
+  try{
+    const c=await (await fetch(API+'/catalogue?matiere='+encodeURIComponent(matiere))).json();
+    $('sel').innerHTML=c.chapitres.flatMap(ch=>ch.seances.map(s=>`<option value="${s.id}">${s.id} — ${s.titre}</option>`)).join('');
+  }catch{
+    $('sel').innerHTML=`<option value="1.1">1.1 — ${DEMO.titre} (mode démo)</option>`;
+  }
+}
+
+$('matiereSelect').onchange=async()=>{
+  const matiere=$('matiereSelect').value;
+  $('courseRole').textContent=matiere==='python'?'Professeur virtuel de Python':'Professeur virtuel de SVT';
+  await loadCatalogue(matiere);
+};
+
+async function loadSeance(id){
+  try{const r=await fetch(API+'/seance/'+id);if(!r.ok)throw 0;return await r.json()}
+  catch{ if(id==='1.1'||!id) {return DEMO} throw new Error('API éteinte. Lance : uvicorn api_svt:app --port 8000') }
+}
+function renderBars(){ $('bars').innerHTML=seance.segments.map((_,i)=>`<span id="b${i}">${i+1}</span>`).join('') }
+function colorBar(i,r){const e=$('b'+i); if(e) e.style.background= r>0.5?'#dc2626': r>0.2?'#f59e0b':'#16a34a'}
+
+let skip=false, redo=false, autoReexplained=false;
+async function waitWhilePaused(){while(paused)await sleep(150)}
+async function run(){
+  playing=true;
+  $('start').disabled=true;
+  $('pause').disabled=$('next').disabled=$('nc').disabled=false;
+  for(idx=0;idx<seance.segments.length&&playing;idx++){
+    $('prog').style.width=(idx/seance.segments.length*100)+'%';
+    skip=redo=false; autoReexplained=false; conf.frames=0; conf.bad=0;
+    await say(seance.segments[idx]); await waitWhilePaused();
+    if(!playing)break;
+
+    const ratio=conf.frames? conf.bad/conf.frames : 0;
+    const confusionPersistante=camOn && conf.frames>=15 && conf.bad>=12 && ratio>=0.25;
+
+    res[idx]=ratio; colorBar(idx,(redo||confusionPersistante)?1:ratio);
+    if(redo || confusionPersistante){
+      autoReexplained=true;
+      await reexplain(seance.segments[idx],redo?'bouton':'visage');
+    }else if(camOn && idx<seance.segments.length-1 && ratio<.10 && Math.random()<.20){
+      await say('Très bien, je vois que tu suis. On continue !');
+    }
+    await sleep(500);
+  }
+  if(playing){ $('prog').style.width='100%'; await say(summary()); }
+  playing=false;
+  $('start').disabled=false;
+  $('pause').disabled=$('next').disabled=$('nc').disabled=true;
+}
+function summary(){const v=res.filter(x=>x!==undefined);const bad=v.filter(x=>x>0.35).length;
+  return camOn? (bad? `Fin de la séance ! Tu as eu du mal sur ${bad} segment${bad>1?'s':''}. Je te conseille de les revoir. Bon courage !`:'Fin de la séance ! Tu as bien suivi, bravo !') : 'Fin de la séance ! Pose-moi tes questions si besoin.'}
+async function reexplain(seg,cause){
+  A.emo=.8; $('banner').style.display='block';
+  $('banner').textContent= cause==='visage'?'😕 Ton expression montre une difficulté : le professeur réexplique.':'Tu as demandé une nouvelle explication.';
+  await say(cause==='visage'?"Je vois que ce passage n'est pas très clair. Je te l'explique autrement.":"D'accord, je reprends autrement.");
+  let txt;
+  try{
+    const r=await fetch(API+'/aide',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({seance:seance.id,question:"L'élève n'a pas compris ce passage. Réexplique-le plus simplement, avec un exemple, en 4 phrases maximum : "+seg,historique:[]})});
+    if(!r.ok)throw 0; txt=(await r.json()).reponse;
+  }catch{ txt=null }
+  if(txt) await say(txt); else { await say('Je reprends plus lentement.',{rate:.8}); await say(seg,{rate:.8}); }
+  A.emo=0; $('banner').style.display='none';
+}
+
+function stopLesson(){
+  playing=false;
+  paused=false;
+  speedChanged=false;
+  speechSynthesis.cancel();
+  clearInterval(mouthTimer);
+  speaking=false;
+  A.target=0;
+  A.open=0;
+  $('pause').textContent='⏸ Pause';
+  $('start').disabled=false;
+  $('pause').disabled=$('next').disabled=$('nc').disabled=true;
+}
+
+$('start').onclick=async()=>{
+  try{ seance=await loadSeance($('sel').value) }catch(e){ $('bubble').textContent=e.message; return }
+  res=[]; renderBars(); speechSynthesis.cancel(); run();
+};
+$('pause').onclick=()=>{paused=!paused; paused?speechSynthesis.pause():speechSynthesis.resume(); $('pause').textContent=paused?'▶ Reprendre':'⏸ Pause'};
+$('next').onclick=()=>{speechSynthesis.cancel();speaking=false;clearInterval(mouthTimer);A.target=0;A.open=0};
+$('nc').onclick=()=>{redo=true; speechSynthesis.cancel();speaking=false;clearInterval(mouthTimer);A.target=0;A.open=0};
+$('ask').onclick=async()=>{
+  const q=$('q').value.trim(); if(!q)return; $('q').value=''; speechSynthesis.cancel(); const was=paused; paused=true;
+  $('bubble').textContent='…'; try{
+    const r=await fetch(API+'/aide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({seance:$('sel').value,question:q,historique:[]})});
+    await speak(($('bubble').textContent=(await r.json()).reponse)); 
+  }catch{ await say("Je n'arrive pas à joindre le serveur d'aide pour le moment.") }
+  paused=was;
+};
+
+// ============ CAMÉRA + IA (MediaPipe FaceLandmarker) ============
+globalThis.dbg=globalThis.dbg||((...args)=>console.debug('[MediaPipe]',...args));
+window.dbg=window.dbg||globalThis.dbg;
+let camOn=false, landmarker=null, base=null, maxConfusion=null, smooth=0;
+
+const conf={frames:0,bad:0};
+let last=0, calibrationPhase='none', phaseStartedAt=0;
+let neutralSamples=[], confusionSamples=[];
+let aboveFrames=0, belowFrames=0, confusionState=false;
+
+const avg=(b,...names)=>names.reduce((sum,name)=>sum+(b[name]||0),0)/names.length;
+
+function setBadge(text,style){
+  const badge=$('badge');
+  badge.textContent=text;
+  badge.className='badge '+style;
+}
+
+function ensureCameraControls(){
+  const sensitivity=$('sens');
+  sensitivity.min='0.05';
+  sensitivity.max='0.95';
+  sensitivity.step='0.01';
+  sensitivity.value='0.5';
+
+  let recal=$('recal');
+  if(!recal){
+    recal=document.createElement('button');
+    recal.id='recal';
+    recal.className='sec';
+    recal.textContent='Recalibrer';
+    $('camBtn').parentElement.appendChild(recal);
+  }
+
+  let debug=$('camera-diagnostics');
+  if(!debug){
+    debug=document.createElement('pre');
+    debug.id='camera-diagnostics';
+    debug.style.cssText='max-height:180px;overflow:auto;margin:10px 0;padding:10px;border-radius:8px;background:rgba(0,0,0,.08);font-size:11px';
+    sensitivity.closest('label')?.insertAdjacentElement('afterend',debug);
+  }
+}
+ensureCameraControls();
+
+function rawScore(b){
+  const browDown=avg(b,'browDownLeft','browDownRight');
+  const eyeSquint=avg(b,'eyeSquintLeft','eyeSquintRight');
+  const mouthFrown=avg(b,'mouthFrownLeft','mouthFrownRight');
+  const mouthPress=avg(b,'mouthPressLeft','mouthPressRight');
+  const noseSneer=avg(b,'noseSneerLeft','noseSneerRight');
+  const browInnerUp=b.browInnerUp||0;
+
+  return Math.min(1,
+    .40*browDown+
+    .20*eyeSquint+
+    .15*mouthFrown+
+    .10*mouthPress+
+    .10*noseSneer+
+    .05*browInnerUp
+  );
+}
+
+function startNeutralCalibration(){
+  calibrationPhase='neutral';
+  phaseStartedAt=performance.now();
+  neutralSamples=[];
+  base=null;
+  maxConfusion=null;
+  smooth=0;
+  confusionState=false;
+  aboveFrames=0;
+  belowFrames=0;
+  $('camInfo').textContent='1/2 — Garde un visage neutre pendant 3 secondes…';
+  setBadge('Calibrage neutre','');
+}
+
+function finishNeutralCalibration(){
+  if(!neutralSamples.length)return;
+  base=neutralSamples.reduce((a,b)=>a+b,0)/neutralSamples.length;
+  calibrationPhase='confusion';
+  phaseStartedAt=performance.now();
+  confusionSamples=[];
+  $('camInfo').textContent='2/2 — Fronce les sourcils ou fais « je ne comprends pas » pendant 3 secondes…';
+  setBadge('Calibrage incompréhension','');
+}
+
+function finishConfusionCalibration(){
+  if(!confusionSamples.length){
+    startNeutralCalibration();
+    return;
+  }
+
+  maxConfusion=confusionSamples.reduce((a,b)=>a+b,0)/confusionSamples.length;
+  if(maxConfusion<=base+.02)maxConfusion=base+.02;
+
+  calibrationPhase='done';
+  smooth=0;
+  confusionState=false;
+  aboveFrames=0;
+  belowFrames=0;
+  $('camInfo').textContent='Calibré ✓ — la détection est maintenant personnalisée.';
+  setBadge('Détection active','');
+}
+
+function faceIsUsable(face){
+  if(!face || face.length<264)return false;
+  const leftEye=face[33];
+  const rightEye=face[263];
+  const nose=face[1];
+  if(!leftEye || !rightEye || !nose)return false;
+
+  const eyeDistance=Math.hypot(rightEye.x-leftEye.x,rightEye.y-leftEye.y);
+  if(eyeDistance<.08)return false;
+
+  const eyeMidX=(leftEye.x+rightEye.x)/2;
+  const eyeMidY=(leftEye.y+rightEye.y)/2;
+  const yaw=Math.abs(nose.x-eyeMidX)/eyeDistance;
+  const pitch=Math.abs(nose.y-eyeMidY)/eyeDistance;
+  return yaw<.45 && pitch<.75;
+}
+
+function updateExpressionState(){
+  const threshold=+$('sens').value;
+  const exitThreshold=threshold*.70;
+
+  if(smooth>=threshold){
+    aboveFrames++;
+    belowFrames=0;
+  }else if(smooth<=exitThreshold){
+    belowFrames++;
+    aboveFrames=0;
+  }else{
+    aboveFrames=0;
+  }
+
+  if(!confusionState && aboveFrames>=15)confusionState=true;
+  if(confusionState && belowFrames>=12)confusionState=false;
+
+  if(confusionState){
+    setBadge('😕 Confus','bad');
+    A.emo=Math.max(A.emo,.4);
+  }else if(smooth>=exitThreshold){
+    setBadge('🤔 Hésitation','mid');
+  }else{
+    setBadge('🙂 Suit bien','ok');
+    if(!$('banner').style.display || $('banner').style.display==='none')A.emo=0;
+  }
+
+  return confusionState;
+}
+
+function updateDebug(b,raw,threshold){
+  const groups={
+    browDown:avg(b,'browDownLeft','browDownRight'),
+    eyeSquint:avg(b,'eyeSquintLeft','eyeSquintRight'),
+    mouthFrown:avg(b,'mouthFrownLeft','mouthFrownRight'),
+    mouthPress:avg(b,'mouthPressLeft','mouthPressRight'),
+    noseSneer:avg(b,'noseSneerLeft','noseSneerRight'),
+    browInnerUp:b.browInnerUp||0
+  };
+
+  $('dbg').textContent=JSON.stringify({
+    phase:calibrationPhase,
+    browDown:groups.browDown.toFixed(3),
+    eyeSquint:groups.eyeSquint.toFixed(3),
+    mouthFrown:groups.mouthFrown.toFixed(3),
+    mouthPress:groups.mouthPress.toFixed(3),
+    noseSneer:groups.noseSneer.toFixed(3),
+    browInnerUp:groups.browInnerUp.toFixed(3),
+    base:base?.toFixed(3)??'—',
+    max:maxConfusion?.toFixed(3)??'—',
+    brut:raw.toFixed(3),
+    score:smooth.toFixed(3),
+    seuil:threshold.toFixed(2),
+    sortie:(threshold*.70).toFixed(2),
+    état:confusionState?'Confus':'Suit bien'
+  },null,2);
+}
+
+function stopCam(){
+  camOn=false;
+  calibrationPhase='none';
+  ($('cam').srcObject?.getTracks()||[]).forEach(track=>track.stop());
+  $('cam').srcObject=null;
+  $('camBtn').textContent='Activer la caméra';
+  setBadge('Caméra éteinte','');
+  $('camInfo').textContent='Caméra désactivée.';
+}
+
+$('camBtn').onclick=async()=>{
+  if(camOn){stopCam();return}
+
+  $('camInfo').textContent='Chargement du modèle IA…';
+  setBadge('Chargement…','');
+
+  try{
+    $('cam').srcObject=await navigator.mediaDevices.getUserMedia({
+      video:{width:640,height:480,facingMode:'user'}
+    });
+
+    const {FaceLandmarker,FilesetResolver}=await import(MP+'/+esm');
+    const fs=await FilesetResolver.forVisionTasks(MP+'/wasm');
+
+    try{
+      landmarker=await FaceLandmarker.createFromOptions(fs,{
+        baseOptions:{modelAssetPath:MODEL,delegate:'CPU'},
+        runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,
+        outputFacialTransformationMatrixes:true
+      });
+    }catch(error){
+      landmarker=await FaceLandmarker.createFromOptions(fs,{
+        baseOptions:{modelAssetPath:MODEL,delegate:'GPU'},
+        runningMode:'VIDEO',numFaces:1,outputFaceBlendshapes:true,
+        outputFacialTransformationMatrixes:true
+      });
+    }
+
+    camOn=true;
+    $('camBtn').textContent='Éteindre la caméra';
+    startNeutralCalibration();
+    loop();
+  }catch(error){
+    console.error(error);
+    stopCam();
+    $('camInfo').textContent="Caméra ou modèle IA indisponible. Vérifie la caméra, la connexion Internet et autorise l'accès au navigateur.";
+  }
+};
+
+$('recal').onclick=()=>{
+  if(!camOn){
+    $('camInfo').textContent='Active la caméra avant de recalibrer.';
+    return;
+  }
+  startNeutralCalibration();
+};
+
+function loop(){
+  if(!camOn)return;
+
+  const video=$('cam');
+  const now=performance.now();
+
+  if(video.readyState>=2 && now-last>66){
+    last=now;
+    try{
+      const result=landmarker.detectForVideo(video,now);
+      const face=result.faceLandmarks?.[0];
+      const blendshapes=result.faceBlendshapes?.[0];
+
+      if(!face || !blendshapes || !faceIsUsable(face)){
+        setBadge('Visage non détecté','');
+        $('needle').style.left='0%';
+        updateDebug({},0,+$('sens').value);
+      }else{
+        const b={};
+        blendshapes.categories.forEach(category=>b[category.categoryName]=category.score);
+        const raw=rawScore(b);
+
+        if(calibrationPhase==='neutral'){
+          neutralSamples.push(raw);
+          if(now-phaseStartedAt>=3000 || neutralSamples.length>=45)finishNeutralCalibration();
+
+        }else if(calibrationPhase==='confusion'){
+          confusionSamples.push(raw);
+          if(now-phaseStartedAt>=3000 || confusionSamples.length>=45)finishConfusionCalibration();
+
+        }else if(calibrationPhase==='done' && base!==null && maxConfusion!==null){
+          const denominator=Math.max(.02,maxConfusion-base);
+          const normalized=Math.max(0,Math.min(1,(raw-base)/denominator));
+          smooth+=(normalized-smooth)*.20;
+
+          $('needle').style.left=`calc(${smooth*100}% - 2px)`;
+          const threshold=+$('sens').value;
+          const confused=updateExpressionState();
+
+          if(playing && speaking){
+            conf.frames++;
+            if(confused)conf.bad++;
+          }
+
+          updateDebug(b,raw,threshold);
+        }else{
+          updateDebug(b,raw,+$('sens').value);
+        }
+      }
+    }catch(err){
+      console.warn('Erreur de détection d\'un visage, en cours d\'ignorance.',err);
+    }
+  }
+
+  requestAnimationFrame(loop);
+}
+
+loadCatalogue();
+</script>
+</body>
+</html>
