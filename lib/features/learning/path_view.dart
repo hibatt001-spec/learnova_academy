@@ -13,7 +13,11 @@ class PathView extends StatelessWidget {
   const PathView({super.key, required this.subject});
 
   /// 0 = terminé, 1 = en cours, 2 = verrouillé
-  static int _stateOf(int i, int done) => i < done ? 0 : (i == done ? 1 : 2);
+  static int _stateOf(int i, List<int> sizes, int seances) {
+    final start = sizes.take(i).fold(0, (a, b) => a + b);
+    final end = start + sizes[i];
+    return seances >= end ? 0 : (seances >= start ? 1 : 2);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,18 +52,19 @@ class PathView extends StatelessWidget {
               builder: (context, _) {
                 final seances = ProgressService.instance.progress
                     .seancesFor(subject.id);
-                final done = seances ~/ kSeancesPerChapter;
+                final sizes = chapterSizesFor(subject.id);
+                final total = totalSeancesFor(subject.id);
                 return Column(children: [
                   SubHeader(
                       title: subject.name,
-                      subtitle: '$seances / $kTotalSeances séances'),
+                      subtitle: '$seances / $total séances'),
                   Expanded(
                     child: ListView(
                       padding: const EdgeInsets.fromLTRB(20, 10, 20, 30),
                       children: [
-                        for (var i = 0; i < kChapters; i++) ...[
-                          _node(context, i, _stateOf(i, done), seances),
-                          if (i < kChapters - 1)
+                        for (var i = 0; i < sizes.length; i++) ...[
+                          _node(context, i, _stateOf(i, sizes, seances), seances),
+                          if (i < sizes.length - 1)
                             const Center(
                               child: Padding(
                                 padding: EdgeInsets.symmetric(vertical: 6),
@@ -93,12 +98,14 @@ class PathView extends StatelessWidget {
         : isCurrent
             ? Icons.menu_book_rounded
             : Icons.lock_rounded;
-    final inChapter =
-        (seances - i * kSeancesPerChapter).clamp(0, kSeancesPerChapter);
+    final sizes = chapterSizesFor(subject.id);
+    final size = sizes[i];
+    final start = sizes.take(i).fold(0, (a, b) => a + b);
+    final inChapter = (seances - start).clamp(0, size);
     final label = isDone
-        ? 'Terminé • $kSeancesPerChapter/$kSeancesPerChapter séances'
+        ? 'Terminé • $size/$size séances'
         : isCurrent
-            ? '$inChapter/$kSeancesPerChapter séances'
+            ? '$inChapter/$size séances'
             : 'Verrouillé';
 
     return Align(

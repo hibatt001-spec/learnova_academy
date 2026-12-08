@@ -74,24 +74,32 @@ class UserProgress {
   int seancesFor(String subjectId) => seancesDone[subjectId] ?? 0;
 
   /// Chapitres terminés (0..5)
-  int chaptersFor(String subjectId) =>
-      seancesFor(subjectId) ~/ kSeancesPerChapter;
+  int chaptersFor(String subjectId) {
+    var left = seancesFor(subjectId);
+    var chapters = 0;
+    for (final size in chapterSizesFor(subjectId)) {
+      if (left < size) break;
+      left -= size;
+      chapters++;
+    }
+    return chapters;
+  }
 
   int percentFor(String subjectId) =>
-      (seancesFor(subjectId) * 100 / kTotalSeances).round();
+      (seancesFor(subjectId) * 100 / totalSeancesFor(subjectId)).round();
 
   /// Progression globale 0.0 -> 1.0
   double get overall {
     if (subjects.isEmpty) return 0;
-    var total = 0;
+    var sum = 0.0;
     for (final s in subjects) {
-      total += seancesFor(s.id);
+      sum += seancesFor(s.id) / totalSeancesFor(s.id);
     }
-    return total / (subjects.length * kTotalSeances);
+    return sum / subjects.length;
   }
 
   int get completedSubjects =>
-      subjects.where((s) => seancesFor(s.id) >= kTotalSeances).length;
+      subjects.where((s) => seancesFor(s.id) >= totalSeancesFor(s.id)).length;
 
   /// Série en cours : retombe à 0 si on n'a pas étudié hier ni aujourd'hui.
   int get currentStreak {
@@ -110,7 +118,7 @@ class UserProgress {
     Subject? best;
     for (final s in subjects) {
       final n = seancesFor(s.id);
-      if (n >= kTotalSeances) continue;
+      if (n >= totalSeancesFor(s.id)) continue;
       if (best == null || n > seancesFor(best.id)) best = s;
     }
     return best ?? subjects.first;
@@ -194,7 +202,8 @@ class ProgressService extends ChangeNotifier {
     final current = p.seancesFor(subjectId);
     if (stepIndex > current) return; // séance encore verrouillée
 
-    final firstTime = stepIndex == current && current < kTotalSeances;
+    final firstTime =
+        stepIndex == current && current < totalSeancesFor(subjectId);
     final newSeances = firstTime ? current + 1 : current;
 
     final now = DateTime.now();

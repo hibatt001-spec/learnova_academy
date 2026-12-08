@@ -10,14 +10,17 @@ Routes :
   GET  /catalogue          -> chapitres et séances (titre, idée centrale, durée, type)
   GET  /seance/{id}        -> la séance découpée en segments (mise en cache sur disque)
   POST /aide               -> réponse du chat d'aide : {"seance": "1.2", "question": "...", "historique": []}
+  GET  /video/{id}         -> vidéo mp4 de la séance (créée avant avec video_seance.py / generer_videos.py)
 
 Ce fichier utilise rag_svt.py et aide_seance.py sans les modifier.
 """
 import json
+import re
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from fastapi.staticfiles import StaticFiles
 
@@ -26,6 +29,7 @@ import aide_seance
 
 DOSSIER_CACHE = Path("cache_seances")
 DOSSIER_CACHE.mkdir(exist_ok=True)
+DOSSIER_VIDEOS = Path("videos")
 
 app = FastAPI(title="API SVT")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -89,6 +93,17 @@ def aide(q: QuestionAide):
         return {"reponse": aide_seance.aider(q.seance, q.question, q.historique)}
     except Exception as e:
         raise HTTPException(503, f"Aide indisponible pour le moment : {e}")
+
+
+@app.get("/video/{identifiant}")
+def video(identifiant: str):
+    # On n'accepte que lettres, chiffres et points (pas de "../" vers d'autres dossiers).
+    if not re.fullmatch(r"[A-Za-z0-9.]+", identifiant) or ".." in identifiant:
+        raise HTTPException(400, "Identifiant invalide")
+    fichier = DOSSIER_VIDEOS / f"seance_{identifiant}.mp4"
+    if not fichier.is_file():
+        raise HTTPException(404, f"Vidéo de la séance {identifiant} pas encore générée")
+    return FileResponse(fichier, media_type="video/mp4")
 
 
 # Page web de l'avatar : http://127.0.0.1:8000/app/

@@ -9,10 +9,11 @@ service cloud.firestore {
 
     function validProgress(d) {
       return d.keys().hasOnly([
-          'stepsDone', 'lessons', 'quizzes', 'studySeconds',
+          'stepsDone', 'seancesDone', 'lessons', 'quizzes', 'studySeconds',
           'streak', 'lastStudyDay', 'todayDay', 'todayLessons'
         ])
         && (!('stepsDone' in d) || d.stepsDone is map)
+        && (!('seancesDone' in d) || d.seancesDone is map)
         && (!('lessons' in d) || (d.lessons is int && d.lessons >= 0 && d.lessons < 100000))
         && (!('quizzes' in d) || (d.quizzes is int && d.quizzes >= 0 && d.quizzes < 100000))
         && (!('studySeconds' in d) || (d.studySeconds is int && d.studySeconds >= 0 && d.studySeconds < 100000000))

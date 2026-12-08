@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/colors.dart';
 import '../../core/data/data.dart';
 import 'exercises_view.dart';
+import 'seance_video.dart';
 import '../liyo/liyo_view.dart';
 import '../progress/progress_service.dart';
 import '../../models/ui.dart';
@@ -14,7 +15,12 @@ class LessonView extends StatefulWidget {
   /// c'est un mode libre (maths par défaut).
   final String? subjectId;
   final int? stepIndex;
-  const LessonView({super.key, this.subjectId, this.stepIndex});
+
+  /// Identifiant de séance du serveur (ex: "1.1"). Si fourni, la leçon
+  /// affiche la vidéo de cette séance au lieu de la maquette.
+  final String? seanceId;
+  const LessonView(
+      {super.key, this.subjectId, this.stepIndex, this.seanceId});
 
   @override
   State<LessonView> createState() => _LessonViewState();
@@ -33,6 +39,7 @@ class _LessonViewState extends State<LessonView> {
 
   bool get _tracked => widget.subjectId != null && widget.stepIndex != null;
   int get _step => widget.stepIndex ?? 1;
+  bool get _video => widget.seanceId != null;
 
   late final Lesson _lesson =
       contentFor(widget.subjectId ?? 'maths').lessonFor(_step);
@@ -66,17 +73,17 @@ class _LessonViewState extends State<LessonView> {
 
   @override
   Widget build(BuildContext context) {
-    final progress =
-        _tracked ? ((_step % kSeancesPerChapter) + 1) / kSeancesPerChapter : 1.0;
+    final pos = _tracked ? seancePos(widget.subjectId!, _step) : null;
+    final progress = pos == null ? 1.0 : (pos.index + 1) / pos.size;
     return Scaffold(
       backgroundColor: kCream,
       body: SafeArea(
         child: Column(children: [
           SubHeader(
-              title: _lesson.title,
-              trailing: _tracked
-                  ? '${(_step % kSeancesPerChapter) + 1}/$kSeancesPerChapter'
-                  : null),
+              title: _video
+                  ? (svtSeanceAt(_step)?.title ?? _lesson.title)
+                  : _lesson.title,
+              trailing: pos == null ? null : '${pos.index + 1}/${pos.size}'),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
             child: ClipRRect(
@@ -93,6 +100,11 @@ class _LessonViewState extends State<LessonView> {
             child: ListView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
               children: [
+                if (_video)
+                  SeanceVideo(
+                      key: ValueKey(widget.seanceId),
+                      seanceId: widget.seanceId!)
+                else ...[
                 // Tableau noir (emplacement de la vidéo)
                 Container(
                   height: 190,
@@ -183,27 +195,30 @@ class _LessonViewState extends State<LessonView> {
                       style: const TextStyle(
                           height: 1.5, fontSize: 14, color: kInk)),
                 ),
+                ],
                 const SizedBox(height: 14),
                 Row(children: [
                   Expanded(
                     child: FilledButton.tonal(
                       style: FilledButton.styleFrom(
                           backgroundColor: kSoft, foregroundColor: kPrimary),
-                      onPressed: () => _go(const _LiyoPage()),
+                      onPressed: () => _go(_LiyoPage(seanceId: widget.seanceId)),
                       child: const Text('Poser une question'),
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: FilledButton.tonal(
-                      style: FilledButton.styleFrom(
-                          backgroundColor: kSoft, foregroundColor: kPrimary),
-                      // Entraînement libre (ne valide pas l'étape)
-                      onPressed: () =>
-                          _go(ExercisesView(subjectId: widget.subjectId)),
-                      child: const Text('Faire un exercice'),
+                  if (!_video) ...[
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: FilledButton.tonal(
+                        style: FilledButton.styleFrom(
+                            backgroundColor: kSoft, foregroundColor: kPrimary),
+                        // Entraînement libre (ne valide pas l'étape)
+                        onPressed: () =>
+                            _go(ExercisesView(subjectId: widget.subjectId)),
+                        child: const Text('Faire un exercice'),
+                      ),
                     ),
-                  ),
+                  ],
                 ]),
               ],
             ),
@@ -244,7 +259,8 @@ class _LessonViewState extends State<LessonView> {
 
 /// Liyo AI ouvert en plein écran depuis une leçon.
 class _LiyoPage extends StatelessWidget {
-  const _LiyoPage();
+  final String? seanceId;
+  const _LiyoPage({this.seanceId});
 
   @override
   Widget build(BuildContext context) {
@@ -257,7 +273,7 @@ class _LiyoPage extends StatelessWidget {
         title: const Text('Liyo AI',
             style: TextStyle(fontWeight: FontWeight.w800)),
       ),
-      body: const LiyoView(showHeader: false),
+      body: LiyoView(showHeader: false, seanceId: seanceId),
     );
   }
 }
