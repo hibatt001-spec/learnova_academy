@@ -43,3 +43,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Backend projet_svt (Python) : secrets et fichiers générés
+.env
+**/.env
+.venv/
+**/.venv/
+__pycache__/
+projet_svt/base_vectorielle/

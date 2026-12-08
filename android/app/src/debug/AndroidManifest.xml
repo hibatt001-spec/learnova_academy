@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- DEBUG SEULEMENT : autorise http:// vers le serveur local projet_svt
+         (10.0.2.2:8010). Ne pas mettre dans la version release (HTTPS requis). -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

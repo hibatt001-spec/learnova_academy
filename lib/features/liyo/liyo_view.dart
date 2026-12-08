@@ -17,7 +17,11 @@ class _Msg {
 
 class LiyoView extends StatefulWidget {
   final bool showHeader;
-  const LiyoView({super.key, this.showHeader = true});
+
+  /// Identifiant de la séance du serveur (ex: "1.2") dont Liyo s'aide pour
+  /// répondre. Par défaut : AppConfig.defaultSeance.
+  final String? seanceId;
+  const LiyoView({super.key, this.showHeader = true, this.seanceId});
 
   @override
   State<LiyoView> createState() => _LiyoViewState();
@@ -30,12 +34,12 @@ class _LiyoViewState extends State<LiyoView> {
       "Quel sujet souhaites-tu comprendre aujourd'hui ?");
 
   static const _suggestions = [
-    'Explique les équations',
+    'Explique-moi la méiose',
+    "Je n'ai pas compris",
     'Donne un exemple',
-    "Aide-moi avec un exercice",
   ];
 
-  static final Uri _chatUri = Uri.parse(AppConfig.chatUrl);
+  static final Uri _aideUri = Uri.parse(AppConfig.aideUrl);
 
   final _ctrl = TextEditingController();
   final _scroll = ScrollController();
@@ -63,28 +67,39 @@ class _LiyoViewState extends State<LiyoView> {
   }
 
   Future<String> _askLiyo(String question) async {
-    // Historique = les derniers messages (sans la question en cours).
-    final past = _msgs.sublist(0, _msgs.length - 1);
+    // Historique = les derniers messages (sans la question en cours ni le
+    // message d'accueil, qui n'est pas une vraie réponse du serveur).
+    final past = _msgs.sublist(1, _msgs.length - 1);
     final recent = past.length > AppConfig.maxHistory
         ? past.sublist(past.length - AppConfig.maxHistory)
         : past;
+    // Le serveur (Gemini) veut une alternance user/model qui commence par
+    // "user" : on retire les messages de Liyo en tête après la coupe.
+    var start = 0;
+    while (start < recent.length && !recent[start].me) {
+      start++;
+    }
     final history = [
-      for (final m in recent)
-        {'role': m.me ? 'user' : 'assistant', 'content': m.text},
+      for (final m in recent.sublist(start))
+        {'role': m.me ? 'user' : 'model', 'text': m.text},
     ];
 
-    // Le serveur doit vérifier ce jeton Firebase (Admin SDK) pour refuser
-    // les appels de personnes non connectées.
+    // Jeton Firebase : pas encore vérifié par le serveur projet_svt, mais
+    // prêt pour quand il refusera les appels de personnes non connectées.
     final token = await FirebaseAuth.instance.currentUser?.getIdToken();
 
     final response = await _client
         .post(
-          _chatUri,
+          _aideUri,
           headers: {
             'Content-Type': 'application/json',
             if (token != null) 'Authorization': 'Bearer $token',
           },
-          body: jsonEncode({'message': question, 'history': history}),
+          body: jsonEncode({
+            'seance': widget.seanceId ?? AppConfig.defaultSeance,
+            'question': question,
+            'historique': history,
+          }),
         )
         .timeout(AppConfig.requestTimeout);
 
@@ -95,7 +110,7 @@ class _LiyoViewState extends State<LiyoView> {
     // utf8.decode(bodyBytes): évite les accents cassés si le serveur
     // n'envoie pas "charset=utf-8".
     final data = jsonDecode(utf8.decode(response.bodyBytes));
-    return (data is Map ? data['reply']?.toString() : null) ??
+    return (data is Map ? data['reponse']?.toString() : null) ??
         'Désolé, je n’ai pas pu générer une réponse.';
   }
 
